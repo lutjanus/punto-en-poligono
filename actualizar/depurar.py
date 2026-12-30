@@ -11,6 +11,8 @@ N = c.N
 NOMBRES = [p[0] for p in c.P]
 TUX = NOMBRES.index('Tuxpan')
 MAN = next(i for i, n in enumerate(NOMBRES) if n.startswith('Manzanillo'))
+ENC = next(i for i, n in enumerate(NOMBRES) if 'Encrucijada' in n)
+CHIAPAS = re.compile(r'chiapa|soconusco|reserva|biosfera|biosphere|manglar|mangrove|humedal|wetland|carretas|pereyra')
 INF = next(i for i, n in enumerate(NOMBRES) if 'Infiernillo' in n)
 AJENAS = re.compile(r'''cancer de mama|frail elderly|sincronizacion de sistemas mec|computo colaborativo|fermentacion en sustrato|solar de secado|proceso cervecero|material compuesto|moquillo|analisis semantico|qos entre|subestaciones electricas|sistema de orientacion local|nanoparticulas de plata argovit|control optimo de una pesq''')
 
@@ -20,8 +22,12 @@ def clave(r):
 
 
 def homonimos(r):
-    """Tuxpan tambien existe en Jalisco, Nayarit y Michoacan; Manzanillo, en la ciencia de las plantas."""
+    """Tuxpan tambien existe en Jalisco, Nayarit y Michoacan; Manzanillo, en la ciencia de las plantas;
+    y 'en la encrucijada' es una frase comun."""
     t = N(r[0])
+    for s in (r[5], r[6]):
+        if ENC in s and 'encrucijada' in t and not CHIAPAS.search(t):
+            s.remove(ENC)
     if TUX in r[5] and re.search(r'jalisco|\bjal\b|nayarit|michoac|ixcuintla|wixa', t):
         r[5].remove(TUX)
     if 'rosa morada' in t and MAN in r[5]:
