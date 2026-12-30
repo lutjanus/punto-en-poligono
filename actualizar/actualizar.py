@@ -12,6 +12,7 @@ import argparse
 import collections
 import datetime
 import json
+import re
 import shutil
 import tempfile
 from pathlib import Path
@@ -97,6 +98,11 @@ def main():
 
     assert len(filas) >= antes
     escribir(filas)
+    pagina = DATOS.with_name('index.html')
+    meses = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
+    d = datetime.date.today()
+    pagina.write_text(re.sub(r'Corte: \d+ de \w+ de \d{4}', 'Corte: %d de %s de %d' % (d.day, meses[d.month - 1], d.year),
+                             pagina.read_text(encoding='utf-8')), encoding='utf-8')
     ESTADO.write_text(json.dumps(estado, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     por = collections.Counter(r[3] if r[3].startswith('Repositorio ') else 'Crossref' for r in nuevas)
     m = ['# Actualización del %s' % hoy, '', 'El mapa pasó de %d a **%d** trabajos.' % (antes, len(filas)), '']
