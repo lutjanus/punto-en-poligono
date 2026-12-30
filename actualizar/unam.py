@@ -91,6 +91,17 @@ def cosechar(minutos):
         t = x.find('.//' + c.O + 'resumptionToken')
         e['tok'] = ((t.text or '').strip() if t is not None else '') or None
         e['completo'] = not e['tok']
+        if e['completo'] and e['huecos']:   # segunda oportunidad para los bloques que fallaron
+            quedan = []
+            for h in e['huecos']:
+                try:
+                    rs = list(c.pedir(BASE, verb='ListRecords', resumptionToken=h).iter(c.O + 'record'))
+                    filas += [f for f in map(fila, rs) if f]
+                    e['leidas'] += len(rs)
+                except (RuntimeError, c.ErrorOAI):
+                    quedan.append(h)
+                time.sleep(c.PAUSA)
+            e['huecos'] = quedan
         if paginas % 20 == 1:
             print('%d fichas leidas de %s, %d con lugar' % (e['leidas'], t.get('completeListSize') if t is not None else '?', len(filas)), flush=True)
         time.sleep(c.PAUSA)
