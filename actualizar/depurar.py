@@ -26,7 +26,7 @@ def homonimos(r):
     y 'en la encrucijada' es una frase comun."""
     t = N(r[0])
     for s in (r[5], r[6]):
-        if ENC in s and 'encrucijada' in t and not CHIAPAS.search(t):
+        if ENC in s and 'encrucijada' in t and (not CHIAPAS.search(t) or re.search(r'en la encrucijada d', t)):
             s.remove(ENC)
     if TUX in r[5] and re.search(r'jalisco|\bjal\b|nayarit|michoac|ixcuintla|wixa', t):
         r[5].remove(TUX)
