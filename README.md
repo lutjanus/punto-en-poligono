@@ -5,7 +5,7 @@ Mapa para buscar antecedentes por lugar: se dibuja un polígono sobre las costas
 ## Fuentes
 
 - Crossref: trabajos con DOI.
-- Repositorios institucionales (OAI-PMH): CICESE, IPN (CICIMAR y CIIDIR), UABC, UdeG (CUCBA y CUCosta), UV, UQROO, COLEF, UAT, ECOSUR, Cinvestav Mérida, UAM (Iztapalapa, Xochimilco y Azcapotzalco), CICY, CIBNOR y TecNM (los dos últimos, incompletos).
+- Repositorios institucionales (OAI-PMH): CICESE, IPN (CICIMAR y CIIDIR), UABC, UdeG (CUCBA y CUCosta), UV, UQROO, COLEF, UAT, UNAM (tesis), ECOSUR, Cinvestav Mérida, UAM (Iztapalapa, Xochimilco y Azcapotzalco), CICY, CIBNOR y TecNM (los dos últimos, incompletos).
 - Pendientes: UAGro, UAS, UNACH, UNICACH, UMAR y EPOMEX.
 
 ## Cómo se ubica cada trabajo
@@ -38,5 +38,7 @@ python3 actualizar/actualizar.py --importar filas.json
 | `sitio/` | La página y sus datos; es lo que publica Netlify |
 | `actualizar/` | Cosecha, depuración y actualización (Python 3.8+ y curl, sin instalar nada) |
 | `novedades/` | Resumen de cada actualización |
+
+Las tesis de la UNAM se obtienen de su servicio OAI-PMH, conforme a sus términos de uso. Cita: Dirección General de Repositorios Universitarios, UNAM. 2019. *Sitio Web Repositorio Institucional UNAM*. México. Disponible en https://repositorio.unam.mx. Los metadatos de la UNAM no pueden usarse con fines comerciales.
 
 Los metadatos provienen de fuentes abiertas y pertenecen a sus autores e instituciones. El código tiene licencia MIT.

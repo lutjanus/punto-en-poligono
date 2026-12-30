@@ -1,0 +1,53 @@
+name: Tesis de la UNAM
+
+# Lee la coleccion TesiUNAM por partes. Si no termina, se vuelve a lanzar y sigue donde se quedo.
+on:
+  schedule:
+    - cron: "41 8 9 * *"   # dia 9 de cada mes: solo lo nuevo
+  workflow_dispatch:
+    inputs:
+      minutos:
+        description: "Minutos de lectura"
+        default: "290"
+      continuar:
+        description: "Volver a lanzarse si falta (si/no)"
+        default: "si"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency: unam
+
+jobs:
+  unam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Leer fichas
+        env:
+          MINUTOS: ${{ inputs.minutos || '290' }}
+        run: python actualizar/unam.py cosechar --minutos "$MINUTOS"
+      - name: Pasar al mapa y guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase
+          python actualizar/unam.py integrar | tee -a "$GITHUB_STEP_SUMMARY"
+          git add sitio/articulos.json actualizar/unam_estado.json novedades
+          git diff --cached --quiet || git commit -m "Tesis de la UNAM, $(date '+%F %H:%M')"
+          git push
+      - name: Continuar si falta
+        if: ${{ inputs.continuar != 'no' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'P' && gh workflow run unam.yml -R "$GITHUB_REPOSITORY" || echo "No hace falta continuar"
+          import json, sys
+          h = json.load(open('actualizar/salida/unam.json'))
+          sys.exit(0 if not h['estado']['completo'] and h['paginas'] > 5 else 1)
+          P
