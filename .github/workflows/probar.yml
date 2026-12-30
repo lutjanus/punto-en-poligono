@@ -1,0 +1,27 @@
+name: Probar direcciones
+
+# Pregunta a cada direccion OAI-PMH quien es (verb=Identify). No descarga ni cambia nada.
+on:
+  workflow_dispatch:
+    inputs:
+      direcciones:
+        description: "Direcciones OAI separadas por espacio"
+        required: true
+
+permissions: {}
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Identify
+        env:
+          DIRECCIONES: ${{ inputs.direcciones }}
+        run: |
+          for u in $DIRECCIONES; do
+            echo "== $u"
+            curl -sSL --max-time 40 -A "MapsAntecedentes (https://github.com/lutjanus/punto-en-poligono)" -o r.txt -w "codigo %{http_code} -> %{url_effective}\n" "$u?verb=Identify" || true
+            tr '\n' ' ' < r.txt 2>/dev/null | grep -oE "<(repositoryName|baseURL|earliestDatestamp)>[^<]*|<title>[^<]*" | head -4 || true
+            rm -f r.txt
+          done
