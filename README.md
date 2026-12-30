@@ -5,7 +5,7 @@ Mapa para buscar antecedentes por lugar: se dibuja un polígono sobre las costas
 ## Fuentes
 
 - Crossref: trabajos con DOI.
-- Repositorios institucionales (OAI-PMH): CICESE, IPN (CICIMAR y CIIDIR), UABC, UdeG (CUCBA y CUCosta), UV, UQROO, COLEF, UAT, UAM (Iztapalapa, Xochimilco y Azcapotzalco), CICY, CIBNOR y TecNM (los dos últimos, incompletos).
+- Repositorios institucionales (OAI-PMH): CICESE, IPN (CICIMAR y CIIDIR), UABC, UdeG (CUCBA y CUCosta), UV, UQROO, COLEF, UAT, ECOSUR, UAM (Iztapalapa, Xochimilco y Azcapotzalco), CICY, CIBNOR y TecNM (los dos últimos, incompletos).
 - Pendientes: UAGro, UAS, UNACH, UNICACH, UMAR y EPOMEX.
 
 ## Cómo se ubica cada trabajo

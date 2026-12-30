@@ -17,7 +17,7 @@ import argparse, collections, datetime, html, json, re, subprocess, sys, time, u
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-VERSION = '1.8'
+VERSION = '1.9'
 DESDE = None    # si es 'AAAA-MM-DD', solo pide lo agregado o modificado desde esa fecha
 PAUSA = 1.0      # segundos entre peticiones, para no saturar los servidores
 AQUI = Path(__file__).resolve().parent
@@ -46,6 +46,7 @@ REPOS = {
     'UAMI':   ('https://bindani.izt.uam.mx/catalog/oai', None),
     'UAMX':   ('https://repositorio.xoc.uam.mx/oai/request', None),
     'UAMA':   ('https://zaloamati.azc.uam.mx/server/oai/request https://zaloamati.azc.uam.mx/oai/request', None),
+    'ECOSUR': ('https://ecosur.repositorioinstitucional.mx/oai/request', r'tesis|art[ií]culo|libro|cap[ií]tulo'),
     'UNICACH':('https://repositorio.unicach.mx/oai/request https://repositorio.unicach.mx/server/oai/request http://repositorio.unicach.mx/oai/request', None),
 }
 
@@ -173,7 +174,7 @@ def natural(nt, clave):
 
 # sedes: si solo aparecen en el resumen suelen ser el lugar de edición, no el de estudio
 SEDES = {'UABC': ('Ensenada', 'Tijuana'), 'UQROO': ('Cancún', 'Cozumel', 'Bahía de Chetumal'), 'UAT': ('Tampico',),
-         'UV': ('Coatzacoalcos', 'Tuxpan'), 'COLEF': ('Tijuana',), 'TECNM': ('Tijuana', 'Ensenada', 'Cancún', 'Acapulco'), 'CICESE': ('Ensenada',)}
+         'UV': ('Coatzacoalcos', 'Tuxpan'), 'COLEF': ('Tijuana',), 'TECNM': ('Tijuana', 'Ensenada', 'Cancún', 'Acapulco'), 'CICESE': ('Ensenada',), 'ECOSUR': ('Bahía de Chetumal',)}
 
 
 def personas(v):
@@ -317,10 +318,10 @@ def cosechar(clave, saltar=False):
             if '|' in s:
                 q['from'], q['until'] = s.split('|')[1:]
         try:
-            x = pedir(base, intentos=2 if clave == 'CIBNOR' else 5, verb='ListRecords', **q)
+            x = pedir(base, intentos=2 if clave in ('CIBNOR', 'ECOSUR') else 5, verb='ListRecords', **q)
             seguidos = 0
         except RuntimeError as e:
-            dos = partir(s) if clave == 'CIBNOR' and not est['tok'] and re.search(r'\((?:18|28|56|92)\)|XML', str(e)) else None
+            dos = partir(s) if clave in ('CIBNOR', 'ECOSUR') and not est['tok'] and re.search(r'\((?:18|28|56|92)\)|XML', str(e)) else None
             if dos:
                 print('\n  %s: respuesta demasiado grande; la pido en dos periodos.' % clave)
                 est['sets'][est['i']:est['i'] + 1] = dos
