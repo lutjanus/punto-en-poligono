@@ -26,7 +26,7 @@ header{padding-block:28px 14px;display:grid;gap:4px}header p{font-size:19px;colo
 #app{display:grid;grid-template-columns:minmax(0,1fr)}
 #map{height:54vh;min-height:340px;background:var(--sea);z-index:0}
 .bar{display:flex;flex-wrap:wrap;gap:8px;padding-block:8px 6px}
-#zona{flex:0 1 300px;width:0;min-width:150px}
+#zona{flex:1 1 150px;max-width:300px}
 #msg{padding-block:4px 12px;font-size:15px;color:var(--mut)}
 @media(min-width:900px){#app{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}#left{position:sticky;top:0;align-self:start;padding-bottom:18px}#map{height:calc(100vh - 150px);margin-left:3vw;border-radius:18px;overflow:hidden}#left .pad{padding-right:0}}
 .leaflet-container{font:inherit}.leaflet-tooltip{font-size:14px;color:var(--ink);border:0;border-radius:10px;padding:7px 11px;box-shadow:0 2px 14px rgb(0 0 0/.16)}
