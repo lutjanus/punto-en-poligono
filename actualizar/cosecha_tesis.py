@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Punto en polígono: cosecha de tesis por OAI-PMH y ubicación por nombre de lugar.
+"""MapsAntecedentes: cosecha de tesis por OAI-PMH y ubicación por nombre de lugar.
 
   python3 cosecha_tesis.py --version          muestra la versión
   python3 cosecha_tesis.py --probar           comprueba los repositorios (no descarga registros)
@@ -440,7 +440,7 @@ def ubicar():
 
 
 def main():
-    a = argparse.ArgumentParser(description='Cosecha de tesis para Punto en polígono')
+    a = argparse.ArgumentParser(description='Cosecha de tesis para MapsAntecedentes')
     a.add_argument('--version', action='version', version='cosecha_tesis ' + VERSION)
     a.add_argument('--probar', action='store_true', help='comprueba los repositorios')
     a.add_argument('--colecciones', default='', help='guarda la lista de colecciones de esas claves')

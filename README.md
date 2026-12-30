@@ -1,4 +1,4 @@
-# Punto en polígono
+# MapsAntecedentes
 
 Mapa para buscar antecedentes por lugar: se dibuja un polígono sobre las costas y mares de México y aparecen los artículos y tesis hechos ahí, con filtros por ámbito, tema, tipo y año, y exportación a BibTeX y CSV.
 
