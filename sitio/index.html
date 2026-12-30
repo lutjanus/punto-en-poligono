@@ -118,7 +118,15 @@ function calc(){const km=+$('km').value,D=P.map(p=>dist(p[1],p[2],poly)),C=G.map
   if(a.length)sets[0].push([r,a.map(i=>P[i][0]).join(', '),0]);else if(b.length)sets[1].push([r,P[b[0]][0],D[b[0]]]);
   else{const g=r[9].filter(i=>C[i]);if(g.length)sets[2].push([r,g.map(i=>G[i][0]).join(', '),null]);else{const s=r[6].filter(i=>D[i]===0);if(s.length)sets[3].push([r,s.map(i=>P[i][0]).join(', '),0])}}}
  sets[1].sort((x,y)=>x[2]-y[2]);
- marks.forEach((m,i)=>m.setStyle({fillColor:D[i]===0?css('ac'):css('bg'),fillOpacity:D[i]===0?.95:D[i]<=km?.9:.6}));shown=40;rend()}
+ // los círculos siguen a la búsqueda y a los filtros; el total es el del ámbito elegido
+ const act=!!($('q').value.trim()||$('tema').value||$('tipo').value||+$('desde').value),am=$('amb').value,n=P.map(()=>0),N=P.map(()=>0);
+ sets[4].forEach(([r])=>r[5].forEach(i=>n[i]++));if(act)R.forEach(r=>{if(am===''||r[11]===+am)r[5].forEach(i=>N[i]++)});
+ const mx=Math.max(10,...n),fm=x=>x.toLocaleString('es-MX');
+ marks.forEach((m,i)=>{const no=!n[i];m.setRadius(no?3.5:act?5+13*Math.sqrt(n[i]/mx):4+Math.sqrt(n[i])*.65);
+  m.setStyle({color:no?css('mut'):css('ac'),opacity:no?.45:1,fillColor:D[i]===0&&!no?css('ac'):css('bg'),fillOpacity:no?.5:D[i]===0?.95:D[i]<=km?.9:.6});
+  m.setTooltipContent(`${esc(P[i][0])}: ${act?`${fm(n[i])} de ${fm(N[i])}`:fm(n[i])} ${(act?N[i]:n[i])===1?'registro':'registros'}`)});
+ activa=act;if(!drawing)$('msg').textContent=ayuda();shown=40;rend()}
+let activa=false;const ayuda=()=>activa?'El tamaño del círculo indica cuántos trabajos coinciden con tu búsqueda. En gris, los lugares sin coincidencias.':'En azul, los lugares dentro del polígono. Toca un punto para ver su nombre.';
 function rend(){$('tabs').innerHTML=TI.slice(0,4).map((t,i)=>`<button data-i="${i}" class="${i===tier?'on':''}" aria-pressed="${i===tier}"><b>${sets[i].length}</b>${t}</button>`).join('');$('nota').textContent=NO[tier];aviso();
  sel=sets[tier];$('lista').innerHTML=sel.slice(0,shown).map(([r,s,d])=>`<li><a href="${r[4]?liga(r[4]):'https://www.google.com/search?q='+encodeURIComponent('"'+r[0]+'" UAM Iztapalapa')}" target="_blank" rel="noopener">${esc(r[0])}</a><div>${esc(r[1])} (${esc(r[2]??'s. f.')}). ${esc(rev(r[3]))}${r[8]!=='Artículo'?' · '+esc(r[8]):''}${r[10]?'. Dirección o asesoría: '+esc(r[10]):''}${r[12]?'. Licencia: '+esc(r[12]):''}</div><div class="s">${esc(s)}${d?` · a ${Math.max(1,Math.round(d))} km`:''}</div></li>`).join('')||'<li>No encontramos registros en esta fuente con estos filtros. Eso no quiere decir que no haya estudios: prueba con las otras pestañas o con un polígono mayor.</li>';
  const L=tier===4?[]:P.map((p,i)=>[p,marks[i]?.nn||0]).filter(([p])=>inside(p[1],p[2],poly)).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([p])=>'"'+p[3][0]+'"');$('gs').hidden=!L.length;$('gs').href='https://scholar.google.com/scholar?hl=es&q='+encodeURIComponent((L.length>1?'('+L.join(' OR ')+')':L[0]||'')+' '+$('q').value.trim());
@@ -129,7 +137,7 @@ function aviso(){const q=$('q').value.trim(),n=sets[0].length,m=sets[4].length,f
 function dib(){lay.clearLayers();const p=drawing?draft:poly;if(!p.length)return;
  (drawing?L.polyline(p,{color:css('ac'),weight:3,dashArray:'6 6'}):L.polygon(p,{color:css('ac'),weight:3,fillColor:css('ac'),fillOpacity:.14,interactive:false})).addTo(lay);
  if(drawing)p.forEach(v=>L.circleMarker(v,{radius:5,color:css('ac'),fillColor:css('bg'),fillOpacity:1,interactive:false}).addTo(lay))}
-function modo(v){drawing=v;draft=[];$('bUndo').hidden=$('bEnd').hidden=!v;$('bDraw').textContent=v?'Cancelar':'Dibujar polígono';$('bDraw').className=v?'':'on';$('bEnd').className='on';$('map').classList.toggle('draw',v);map.doubleClickZoom[v?'disable':'enable']();$('msg').textContent=v?'Toca el mapa para poner cada vértice. Con 3 o más, cierra el polígono.':'En azul, los lugares dentro del polígono. Toca un punto para ver su nombre.';dib()}
+function modo(v){drawing=v;draft=[];$('bUndo').hidden=$('bEnd').hidden=!v;$('bDraw').textContent=v?'Cancelar':'Dibujar polígono';$('bDraw').className=v?'':'on';$('bEnd').className='on';$('map').classList.toggle('draw',v);map.doubleClickZoom[v?'disable':'enable']();$('msg').textContent=v?'Toca el mapa para poner cada vértice. Con 3 o más, cierra el polígono.':ayuda();dib()}
 function fin(){if(draft.length<3){$('msg').textContent='Faltan vértices: pon al menos 3.';return}poly=draft;modo(false);tier=0;calc()}
 const cache={get h(){return self.claude?.hot}};
 async function load(u,n){const r=await fetch(u);if(!r.ok)throw Error(u);const d=r.body?.getReader?.();if(!d)return r.json();const c=[];let k=0;for(;;){const{done,value}=await d.read();if(done)break;c.push(value);k+=value.length;$('msg').textContent=`Cargando ${n}… ${(k/1e6).toFixed(1)} MB`}return JSON.parse(await new Blob(c).text())}
