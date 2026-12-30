@@ -59,6 +59,7 @@ def depurar(r):
     r[5] = sorted(s1)
     homonimos(r)
     r[6] = [i for i in r[6] if i not in s1]
+    r[9] = sorted(set(r[9]) | set(c.regiones(nt, r[5])))
     r[7] = [i for i, x in enumerate(c.TEMAS) if x[1].search(c.PROPIOS.sub(' ', nt))] or r[7]
     if r[1].isupper():
         r[1] = r[1].title()

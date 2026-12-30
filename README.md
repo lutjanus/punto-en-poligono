@@ -5,7 +5,7 @@ Mapa para buscar antecedentes por lugar: se dibuja un polígono sobre las costas
 ## Fuentes
 
 - Crossref: trabajos con DOI.
-- Repositorios institucionales (OAI-PMH): CICESE, IPN (CICIMAR y CIIDIR), UABC, UdeG (CUCBA y CUCosta), UV, UQROO, COLEF, UAT, ECOSUR, UAM (Iztapalapa, Xochimilco y Azcapotzalco), CICY, CIBNOR y TecNM (los dos últimos, incompletos).
+- Repositorios institucionales (OAI-PMH): CICESE, IPN (CICIMAR y CIIDIR), UABC, UdeG (CUCBA y CUCosta), UV, UQROO, COLEF, UAT, ECOSUR, Cinvestav Mérida (parcial), UAM (Iztapalapa, Xochimilco y Azcapotzalco), CICY, CIBNOR y TecNM (los dos últimos, incompletos).
 - Pendientes: UAGro, UAS, UNACH, UNICACH, UMAR y EPOMEX.
 
 ## Cómo se ubica cada trabajo
@@ -22,6 +22,13 @@ Para agregar una cosecha hecha en otra computadora:
 
 ```bash
 python3 actualizar/actualizar.py --importar salida/tesis_ubicadas.json
+```
+
+Hay repositorios que no permiten la consulta automática, como el del Cinvestav. Sus listados se guardan desde el navegador y se convierten así:
+
+```bash
+python3 actualizar/listado_dspace.py CINVESTAV https://repositorio.cinvestav.mx pagina1.html pagina2.html > filas.json
+python3 actualizar/actualizar.py --importar filas.json
 ```
 
 ## Carpetas

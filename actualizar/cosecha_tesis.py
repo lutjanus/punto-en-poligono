@@ -17,7 +17,7 @@ import argparse, collections, datetime, html, json, re, subprocess, sys, time, u
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-VERSION = '1.9'
+VERSION = '1.10'
 DESDE = None    # si es 'AAAA-MM-DD', solo pide lo agregado o modificado desde esa fecha
 PAUSA = 1.0      # segundos entre peticiones, para no saturar los servidores
 AQUI = Path(__file__).resolve().parent
@@ -158,7 +158,7 @@ PROPIOS = re.compile(r'''canal(es)? de ballenas|ballenas channel|(cuenca|isla|is
 FUERA = re.compile(r'^(portada|front matter|editorial|contents|indice|index|erratum|corrigendum|book review|estacion de|review for|decision letter)|philippin|filipin|morocco|\btexas\b|costa rica|chile\b|cuba\b|\bcolombia\b|\bspain\b|argentin|dominican|honduras|\bperu\b|equator|ecuador|venezuel|guatemala|el salvador|brazil|brasil|panama')
 # ámbito: naturaleza y ambiente frente a sociedad, salud, negocios y demás
 SOC = re.compile(r'''hospital|pacient|clinic|medic|enfermer|diabet|cirug|quirurg|embaraz|obesidad|\bvih\b|\bhiv\b|depresi|psico|cancer|tubercul|epidemi|odont|terap|sindrome|salud|health|empresa|negocio|comercializ|administra|contab|fiscal|\btax|laboral|labor market|maquil|industria manuf|mercadot|market|ventas|recursos humanos|educa|docen|escol|escuel|estudiant|student|school|ensenanza|aprendiz|learning of|universi|alumn|migra(?:nt|cion (?:intern|irreg|labor))|inmigra|deport|genero y|mujeres|women|homicid|violen|narc|crimen|elector|senador|derecho|juridic|legal|penal|identidad|religi|iglesia|literat|novela|music|musica|arte\b|cinema|arquitect|vivienda|housing|urban|ciudad de|transporte|vial|trafico|software|automatiz|comunicaciones|bancari|competitiv|calidad en el servicio|hotel|gastronom|entrevista|histori(?:a|co|cal)|colonial|prehisp|arqueolog|archaeolog|maya\b|linguist|traducc|translation|entonacion''')
-NAT = re.compile(r'''marin|costa|coster[oa]|batimetr|bathymetr|altimetr|coastal|oceano|ocean|\bmar\b|\bsea\b|playa|beach|bahia|\bbay\b|laguna|lagoon|golfo|gulf|arrecif|reef|estero|estuar|isla\b|island|ecolog|ecosist|biodivers|especie|species|fauna|flora|vegeta|habitat|taxon|poblacional|population (?:struct|dynam|gen)|genetic|filogen|phylog|diversidad|diversity|abundan|distribucion|distribution|ambient|environment|contamin|pollut|clima|climat|huracan|hurricane|sismic|seismic|geolog|geofis|geophys|geoquim|geochem|tecton|falla|fault|cuenca|basin|sediment|acuifer|aquifer|hidrol|hydrol|agua|water|suelo|soil|erosion|conserv|reserva de la bio|biosphere|area natural|sustentab|sostenib|sustainab|vulnerab|bosque|forest|cultivo de|acuicult|reptil|anfib|insect|mamifer|mammal|murcielag|\bbats?\b|parasit|bacteri|microb|crecimiento de|reproduc|new record|nuevo registro|paleo|isotop|volcan|inundac|flood|mesozo|cretac|jurass|miocen|pliocen|pleistocen|paleomag|remagnet|\balga|alginat|botan|rocky|rocoso''')
+NAT = re.compile(r'''marin|costa|coster[oa]|oleaje|batimetr|bathymetr|altimetr|coastal|oceano|ocean|\bmar\b|\bsea\b|playa|beach|bahia|\bbay\b|laguna|lagoon|golfo|gulf|arrecif|reef|estero|estuar|isla\b|island|ecolog|ecosist|biodivers|especie|species|fauna|flora|vegeta|habitat|taxon|poblacional|population (?:struct|dynam|gen)|genetic|filogen|phylog|diversidad|diversity|abundan|distribucion|distribution|ambient|environment|contamin|pollut|clima|climat|huracan|hurricane|sismic|seismic|geolog|geofis|geophys|geoquim|geochem|tecton|falla|fault|cuenca|basin|sediment|acuifer|aquifer|hidrol|hydrol|agua|water|suelo|soil|erosion|conserv|reserva de la bio|biosphere|area natural|sustentab|sostenib|sustainab|vulnerab|bosque|forest|cultivo de|acuicult|reptil|anfib|insect|mamifer|mammal|murcielag|\bbats?\b|parasit|bacteri|microb|crecimiento de|reproduc|new record|nuevo registro|paleo|isotop|volcan|inundac|flood|mesozo|cretac|jurass|miocen|pliocen|pleistocen|paleomag|remagnet|\balga|alginat|botan|rocky|rocoso''')
 
 
 def natural(nt, clave):
@@ -198,6 +198,18 @@ def patron(v):
 
 P = [(l.split('|')[0], patron(l.split('|')[3])) for l in LUGARES.split('\n')]
 R = [(l.split('|')[0], patron(l.split('|')[2])) for l in REGIONES.split('\n')]
+# 'Yucatan' o 'Quintana Roo' a secas tambien son tierra adentro: cuentan como region solo si el titulo es marino o costero
+MARINO = re.compile(r'''marin|costa|coster|oleaje|playa|oceano|\bmar\b|arrecif|\breefs?\b|coral|mangl|mangrove|seagrass|sargaz|sargass|macroalga|pesquer|pescador|fisher|pulpo|octopus|\bmero\b|epinephel|pargo|lutjan|langosta|panulirus|lobster|pepino de mar|tiburon|shark|tursiops|delfin|dolphin|manati|manatee|tortuga|sea turtle|chelonia|eretmochelys|caretta|limulus|plataforma|\bshelf\b''')
+AMPLIAS = [('Península de Yucatán', re.compile(r'\byucatan\b')),
+           ('Caribe mexicano', re.compile(r'\bquintana roo\b|arrecifal mesoamericano|mesoamerican (?:barrier )?reef'))]
+
+
+def regiones(nt, s1=()):
+    # s1: sitios ya reconocidos; con un sitio concreto no hace falta la region amplia
+    r = [i for i, p in enumerate(R) if p[1].search(nt)]
+    if not s1 and MARINO.search(nt):
+        r += [i for i, p in enumerate(R) for n, x in AMPLIAS if n == p[0] and i not in r and x.search(nt)]
+    return sorted(r)
 
 
 class ErrorOAI(Exception):
@@ -419,7 +431,7 @@ def ubicar():
                 s2 = [i for i in s2 if not P[i][0].startswith(SEDES.get(c, ('\0',)))]
             if c == 'UABC' and k == 'Otro' and not r['k']:
                 k = 'Tesis probable'   # la UABC no declara el tipo
-            g = [i for i, p in enumerate(R) if p[1].search(nt)]
+            g = regiones(nt, s1)
             if not (s1 or s2 or g):
                 continue
             te = [i for i, x in enumerate(TEMAS) if x[1].search(PROPIOS.sub(' ', nt))] or [i for i, x in enumerate(TEMAS) if x[1].search(PROPIOS.sub(' ', nd))][:3]

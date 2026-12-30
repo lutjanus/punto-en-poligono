@@ -48,7 +48,7 @@ def fila(w):
             s1.append(i)
         elif p[1].search(na):
             s2.append(i)
-    reg = [i for i, p in enumerate(c.R) if p[1].search(nt)]
+    reg = c.regiones(nt, s1)
     if not (s1 or s2 or reg):
         return None
     te = [i for i, x in enumerate(c.TEMAS) if x[1].search(c.PROPIOS.sub(' ', nt))] or \
