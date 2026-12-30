@@ -109,7 +109,7 @@ Banco de Campeche|21.00|-91.00|Banco de Campeche;Campeche Bank;Sonda de Campeche
 Los Petenes|20.10|-90.50|Los Petenes
 Celestún|20.86|-90.38|Celestún
 Arrecife Alacranes|22.45|-89.68|Arrecife Alacranes;Alacranes Reef;Arrecife Alacrán
-Progreso y Sisal|21.28|-89.75|Progreso, Yucatán;Sisal, Yucatán;Chelem;Dzilam
+Progreso y Sisal|21.28|-89.75|Progreso, Yucatán;Sisal, Yucatán;Puerto de Sisal;Bajos de Sisal;Playa de Sisal;Sisal beach;Sisal reef;Sisal reefs;Sisal, Mexico;Sisal, Yucatan Peninsula;Litoral de Sisal;Costa de Sisal;Chelem;Dzilam
 Ría Lagartos|21.58|-88.15|Ría Lagartos
 Holbox y Yalahau|21.50|-87.30|Holbox;Yalahau
 Cancún e Isla Mujeres|21.15|-86.78|Cancún;Isla Mujeres;Nichupté;Isla Contoy
