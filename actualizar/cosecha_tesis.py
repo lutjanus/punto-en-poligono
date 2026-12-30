@@ -49,7 +49,7 @@ REPOS = {
     'ECOSUR': ('https://ecosur.repositorioinstitucional.mx/oai/request', r'tesis|art[ií]culo|libro|cap[ií]tulo'),
     'UNICACH':('https://repositorio.unicach.mx/oai/request https://repositorio.unicach.mx/server/oai/request http://repositorio.unicach.mx/oai/request', None),
     'CIAD':   ('https://ciad.repositorioinstitucional.mx/oai/request', r'tesis|art[ií]culo|libro|cap[ií]tulo'),
-    'INECOL': ('https://inecol.repositorioinstitucional.mx/oai/request', r'tesis|art[ií]culo|libro|cap[ií]tulo'),
+    'INECOL': ('https://inecol.repositorioinstitucional.mx/oai/request', None),
     'UJAT':   ('https://ri.ujat.mx/server/oai/request', None),
     'IMTA':   ('https://repositorio.imta.mx/server/oai/request http://repositorio.imta.mx/oai/request', None),
 }
@@ -414,6 +414,8 @@ def ubicar():
             if r['id'] in vistos or not r['t']:
                 continue
             vistos.add(r['id'])
+            if c == 'UJAT' and r['y'] == 2018 and not r['a']:
+                r['y'] = None   # captura masiva de 2018: es la fecha de carga, no la de publicación
             t, k = [limpio(x) for x in r['t']], clase(r['k'])
             tesis += k == 'Tesis' or (c == 'UABC' and not r['k'])
             if len(vistos) % 500 == 0:
