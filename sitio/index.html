@@ -26,7 +26,9 @@ button{cursor:pointer;font-weight:500;border-radius:980px;padding-inline:20px}bu
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{padding-block:28px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}header img,footer img{display:block}header a{flex:none;border-radius:50%}@media(max-width:480px){header{gap:12px}header img{width:44px;height:44px}}header p{margin-top:4px}header p{font-size:19px;color:var(--mut)}
+header{padding-block:28px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}header img,footer img{display:block}header a{flex:none;border-radius:50%}@media(max-width:480px){header{gap:12px}header img{width:44px;height:44px}}header p{margin-top:4px}#bGuia{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:0;background:none;color:var(--link)}#bGuia:hover{text-decoration:underline}
+#guia{border:0;border-radius:22px;padding:18px;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:#fff;color:var(--ink);box-shadow:0 20px 70px rgb(0 0 0/.35)}#guia::backdrop{background:rgb(0 0 0/.5)}.gc{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.gc h2{margin:0}.gb{display:grid;gap:18px}#gv{display:block;height:min(66dvh,620px);width:auto;max-width:100%;aspect-ratio:9/16;margin:auto;border-radius:16px;background:#060b1a}.gb ol{margin:0;padding-left:22px;font-size:16px}.gb li+li{margin-top:12px}@media(min-width:680px){.gb{grid-template-columns:auto 1fr;align-items:center;gap:28px}}
+header p{font-size:19px;color:var(--mut)}
 #app{display:grid;grid-template-columns:minmax(0,1fr)}
 #map{height:54vh;min-height:340px;background:var(--sea);z-index:0}
 .bar{display:flex;flex-wrap:wrap;gap:8px;padding-block:8px 6px}
@@ -39,7 +41,8 @@ header{padding-block:28px 14px;display:flex;justify-content:space-between;align-
 .leaflet-container .leaflet-control-attribution{font-size:11px;color:var(--mut);background:rgb(255 255 255/.75)}
 .draw{cursor:crosshair}
 </style>
-<header class="pad"><div><h1>MapsAntecedentes</h1><p>Dibuja tu área de estudio y mira qué se ha publicado ahí.</p></div><a href="https://www.sigalt.com" target="_blank" rel="noopener"><img src="logo.png" alt="SIGALT" width="56" height="56"></a></header>
+<header class="pad"><div><h1>MapsAntecedentes</h1><p>Dibuja tu área de estudio y mira qué se ha publicado ahí.</p><button id="bGuia"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M0 0v12l11-6z" fill="currentColor"/></svg>Cómo se usa (28 s)</button></div><a href="https://www.sigalt.com" target="_blank" rel="noopener"><img src="logo.png" alt="SIGALT" width="56" height="56"></a></header>
+<dialog id="guia" aria-labelledby="gt"><div class="gc"><h2 id="gt">Cómo se usa</h2><button id="gx">Cerrar</button></div><div class="gb"><video id="gv" src="guia.mp4" poster="guia.jpg" controls playsinline preload="none" width="1080" height="1920"></video><ol><li><b>Dibuja tu área.</b> Toca «Dibujar polígono», pon tres o más puntos en el mapa y ciérralo. También puedes elegir una zona de la lista.</li><li><b>Busca tu tema.</b> Escribe una especie, un ambiente o un autor. Los círculos crecen donde hay más trabajos.</li><li><b>Llévate la lista.</b> BibTeX sirve para Zotero o Mendeley; CSV, para Excel.</li></ol></div></dialog>
 <main id="app"><div id="left">
 <div class="bar pad"><button id="bDraw" class="on">Dibujar polígono</button><button id="bUndo" hidden>Deshacer punto</button><button id="bEnd" hidden>Cerrar polígono</button>
 <select id="zona" aria-label="Ir a una zona de estudio"><option value="">Zonas de estudio</option></select></div>
@@ -47,7 +50,7 @@ header{padding-block:28px 14px;display:flex;justify-content:space-between;align-
 <div id="map" aria-label="Mapa de las costas de México"></div></div>
 <style>
 #res{padding-block:14px 48px}@media(min-width:900px){#res{padding-top:8px}}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-bottom:12px;padding:3px;background:var(--campo);border-radius:14px}
+#tabs[hidden]{display:none}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-bottom:12px;padding:3px;background:var(--campo);border-radius:14px}
 .tabs button{padding:8px 2px;line-height:1.2;font-weight:400;font-size:14px;background:none;border-radius:11px;color:var(--mut)}
 .tabs b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
 .tabs button.on{background:#fff;color:var(--ink);font-weight:500;box-shadow:0 1px 4px rgb(0 0 0/.14)}
@@ -90,7 +93,8 @@ footer{background:var(--gris);padding-block:0 40px}footer>div{border-top:1px sol
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nrm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const Z=[['Huatulco y Puerto Ángel',[[15.95,-96.6],[15.95,-95.95],[15.55,-95.95],[15.5,-96.6]]],['Sistema Arrecifal Veracruzano',[[19.35,-96.2],[19.3,-95.7],[18.95,-95.7],[19,-96.1]]],['Bahía de Todos Santos (Ensenada)',[[32.0,-117],[32,-116.5],[31.6,-116.5],[31.6,-117]]],['Bahía de La Paz',[[24.85,-110.9],[24.7,-110.2],[24,-110.15],[24,-110.8]]],['Bahía de Banderas',[[20.95,-105.8],[20.9,-105.15],[20.35,-105.2],[20.35,-105.75]]],['Laguna de Términos',[[18.95,-92.1],[18.95,-91.1],[18.35,-91.1],[18.35,-92.1]]],['Caribe norte y Cozumel',[[21.7,-87],[21.7,-86.5],[20.2,-86.5],[20.2,-87.2]]]];
-let P=[],G=[],T=[],R=[],poly=Z[0][1],draft=[],drawing=false,tier=0,sel=[],shown=40,map,lay,dl,marks=[];
+const MEX=[[14.2,-118.2],[32.7,-86.4]];
+let P=[],G=[],T=[],R=[],poly=[],draft=[],drawing=false,tier=4,sel=[],shown=40,map,lay,dl,marks=[];
 const css=n=>`var(--${n})`;
 const inside=(la,lo,p)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[a,b]=p[i],[d,e]=p[j];if((a>la)!==(d>la)&&lo<(e-b)*(la-a)/(d-a)+b)c=!c}return c};
 const dist=(la,lo,p)=>{if(inside(la,lo,p))return 0;const kx=111.32*Math.cos(la*Math.PI/180),ky=110.57;let m=1e9;for(let i=0,j=p.length-1;i<p.length;j=i++){const x1=(p[j][1]-lo)*kx,y1=(p[j][0]-la)*ky,x2=(p[i][1]-lo)*kx,y2=(p[i][0]-la)*ky,dx=x2-x1,dy=y2-y1,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,-(x1*dx+y1*dy)/l)):0;m=Math.min(m,Math.hypot(x1+t*dx,y1+t*dy))}return m};
@@ -122,18 +126,20 @@ function calc(){const km=+$('km').value,D=P.map(p=>dist(p[1],p[2],poly)),C=G.map
  const act=!!($('q').value.trim()||$('tema').value||$('tipo').value||+$('desde').value),am=$('amb').value,n=P.map(()=>0),N=P.map(()=>0);
  sets[4].forEach(([r])=>r[5].forEach(i=>n[i]++));if(act)R.forEach(r=>{if(am===''||r[11]===+am)r[5].forEach(i=>N[i]++)});
  const mx=Math.max(10,...n),fm=x=>x.toLocaleString('es-MX');
- marks.forEach((m,i)=>{const no=!n[i];m.setRadius(no?3.5:act?5+13*Math.sqrt(n[i]/mx):4+Math.sqrt(n[i])*.65);
+ marks.forEach((m,i)=>{const no=!n[i];m.r0=no?3.5:act?5+13*Math.sqrt(n[i]/mx):4+Math.sqrt(n[i])*.65;
   m.setStyle({color:no?css('mut'):css('ac'),opacity:no?.45:1,fillColor:D[i]===0&&!no?css('ac'):css('bg'),fillOpacity:no?.5:D[i]===0?.95:D[i]<=km?.9:.6});
   m.setTooltipContent(`${esc(P[i][0])}: ${act?`${fm(n[i])} de ${fm(N[i])}`:fm(n[i])} ${(act?N[i]:n[i])===1?'registro':'registros'}`)});
- activa=act;if(!drawing)$('msg').textContent=ayuda();shown=40;rend()}
-let activa=false;const ayuda=()=>activa?'El tamaño del círculo indica cuántos trabajos coinciden con tu búsqueda. En gris, los lugares sin coincidencias.':'En azul, los lugares dentro del polígono. Toca un punto para ver su nombre.';
+ radios();activa=act;if(!drawing)$('msg').textContent=ayuda();shown=40;rend()}
+let activa=false;const ayuda=()=>activa?'El tamaño del círculo indica cuántos trabajos coinciden con tu búsqueda. En gris, los lugares sin coincidencias.':poly.length?'En azul, los lugares dentro del polígono. Toca un punto para ver su nombre.':'Cada círculo es un lugar con estudios. Dibuja un polígono o elige una zona.';
 function rend(){$('tabs').innerHTML=TI.slice(0,4).map((t,i)=>`<button data-i="${i}" class="${i===tier?'on':''}" aria-pressed="${i===tier}"><b>${sets[i].length}</b>${t}</button>`).join('');$('nota').textContent=NO[tier];aviso();
  sel=sets[tier];$('lista').innerHTML=sel.slice(0,shown).map(([r,s,d])=>`<li><a href="${r[4]?liga(r[4]):'https://www.google.com/search?q='+encodeURIComponent('"'+r[0]+'" UAM Iztapalapa')}" target="_blank" rel="noopener">${esc(r[0])}</a><div>${esc(r[1])} (${esc(r[2]??'s. f.')}). ${esc(rev(r[3]))}${r[8]!=='Artículo'?' · '+esc(r[8]):''}${r[10]?'. Dirección o asesoría: '+esc(r[10]):''}${r[12]?'. Licencia: '+esc(r[12]):''}</div><div class="s">${esc(s)}${d?` · a ${Math.max(1,Math.round(d))} km`:''}</div></li>`).join('')||'<li>No encontramos registros en esta fuente con estos filtros. Eso no quiere decir que no haya estudios: prueba con las otras pestañas o con un polígono mayor.</li>';
  const L=tier===4?[]:P.map((p,i)=>[p,marks[i]?.nn||0]).filter(([p])=>inside(p[1],p[2],poly)).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([p])=>'"'+p[3][0]+'"');$('gs').hidden=!L.length;$('gs').href='https://scholar.google.com/scholar?hl=es&q='+encodeURIComponent((L.length>1?'('+L.join(' OR ')+')':L[0]||'')+' '+$('q').value.trim());
  $('mas').hidden=sel.length<=shown;$('st').textContent=''}
-function aviso(){const q=$('q').value.trim(),n=sets[0].length,m=sets[4].length,f=x=>x.toLocaleString('es-MX'),ver=q||!sel.length&&tier<4&&!sets[tier].length||tier===4;$('av').hidden=!ver;if(!ver)return;
- $('avt').textContent=m?`${n?f(n):'Nada'} en tu área, ${f(m)} en todo México.`:'Sin coincidencias en todo México. Prueba con otra palabra o quita filtros.';
- $('avb').hidden=!m&&tier<4;$('avb').textContent=tier===4?'Volver a mi área':'Ver todo México';$('avs').hidden=!VIS.length;$('avs').textContent='También busca: '+VIS.slice(0,6).join(', ')+(VIS.length>6?` y ${VIS.length-6} más`:'')+'. Usa comillas para buscar solo lo que escribes.'}
+function aviso(){const q=$('q').value.trim(),n=sets[0].length,m=sets[4].length,f=x=>x.toLocaleString('es-MX'),hay=poly.length;$('av').hidden=!hay&&!q;$('tabs').hidden=!hay;$('nota').textContent=hay?NO[tier]:'Estás viendo todo México. Dibuja un polígono o elige una zona para ver solo lo de ahí.';if(!hay&&!q)return;
+ $('avt').textContent=m?(hay?`${n?f(n):'Nada'} en tu área, ${f(m)} en todo México.`:`${f(m)} en todo México.`):'Sin coincidencias en todo México. Prueba con otra palabra o quita filtros.';
+ $('avb').hidden=!hay||!m&&tier<4;$('avb').textContent=tier===4?'Volver a mi área':'Ver todo México';$('avs').hidden=!VIS.length;$('avs').textContent='También busca: '+VIS.slice(0,6).join(', ')+(VIS.length>6?` y ${VIS.length-6} más`:'')+'. Usa comillas para buscar solo lo que escribes.'}
+const ver=()=>poly.length&&tier<4?map.fitBounds(poly,{animate:false,maxZoom:8,padding:[40,40]}):map.fitBounds(MEX,{animate:false});
+const radios=()=>{const k=Math.min(1,.6+Math.max(0,map.getZoom()-4)*.2);marks.forEach(m=>m.setRadius(Math.max(3,m.r0*k)))};
 function dib(){lay.clearLayers();const p=drawing?draft:poly;if(!p.length)return;
  (drawing?L.polyline(p,{color:css('ac'),weight:3,dashArray:'6 6'}):L.polygon(p,{color:css('ac'),weight:3,fillColor:css('ac'),fillOpacity:.14,interactive:false})).addTo(lay);
  if(drawing)p.forEach(v=>L.circleMarker(v,{radius:5,color:css('ac'),fillColor:css('bg'),fillOpacity:1,interactive:false}).addTo(lay))}
@@ -142,9 +148,9 @@ function fin(){if(draft.length<3){$('msg').textContent='Faltan vértices: pon al
 const cache={get h(){return self.claude?.hot}};
 async function load(u,n){const r=await fetch(u);if(!r.ok)throw Error(u);const d=r.body?.getReader?.();if(!d)return r.json();const c=[];let k=0;for(;;){const{done,value}=await d.read();if(done)break;c.push(value);k+=value.length;$('msg').textContent=`Cargando ${n}… ${(k/1e6).toFixed(1)} MB`}return JSON.parse(await new Blob(c).text())}
 async function go(s){try{const[a]=await load('lugares.json','el mapa');P=a.p;G=a.g;T=a.t;
- map=L.map('map',{zoomSnap:.25,minZoom:4,maxZoom:11,attributionControl:true,maxBounds:[[5,-130],[40,-75]]});map.attributionControl.setPrefix('').addAttribution('Base: Natural Earth. Registros: Crossref y repositorios');
+ map=L.map('map',{zoomSnap:.25,minZoom:3.5,maxZoom:11,attributionControl:true,maxBounds:[[5,-130],[40,-75]]});map.attributionControl.setPrefix('').addAttribution('Base: Natural Earth. Registros: Crossref y repositorios');
  L.geoJSON(a.base,{interactive:false,style:f=>({color:css('coast'),weight:f.properties.m?1.2:.5,fillColor:css(f.properties.m?'land':'land2'),fillOpacity:1})}).addTo(map);
- lay=L.layerGroup().addTo(map);if(s?.poly)poly=s.poly;map.fitBounds(poly,{animate:false,maxZoom:8,padding:[40,40]});
+ lay=L.layerGroup().addTo(map);if(s?.poly)poly=s.poly;ver();map.on('zoomend',radios);
  GL=glos(await fetch('glosario.json').then(r=>r.ok?r.json():{}).catch(()=>({})));
  R=await load('articulos.json','los registros');for(const r of R)r.n=nrm(r[0]+' '+r[1]+' '+rev(r[3])+' '+(r[10]||''));
  const n=P.map(()=>0);R.forEach(r=>r[5].forEach(i=>n[i]++));
@@ -156,9 +162,9 @@ async function go(s){try{const[a]=await load('lugares.json','el mapa');P=a.p;G=a
  if(s){for(const k of['q','amb','tema','tipo','desde','km'])if(s[k]!=null)$(k).value=s[k];tier=s.tier||0}
  map.on('click',e=>{if(drawing){draft.push([+e.latlng.lat.toFixed(4),+e.latlng.lng.toFixed(4)]);dib()}});
  $('bDraw').onclick=()=>modo(!drawing);$('bUndo').onclick=()=>{draft.pop();dib()};$('bEnd').onclick=fin;
- $('zona').onchange=e=>{if(e.target.value==='')return;poly=Z[e.target.value][1];modo(false);map.fitBounds(poly,{animate:false,maxZoom:8,padding:[40,40]});tier=0;calc();e.target.value=''};
+ $('zona').onchange=e=>{if(e.target.value==='')return;poly=Z[e.target.value][1];modo(false);tier=0;ver();calc();e.target.value=''};
  $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tier=+b.dataset.i;shown=40;rend()}};
- $('avb').onclick=()=>{tier=tier===4?0:4;shown=40;rend()};
+ $('avb').onclick=()=>{tier=tier===4?0:4;shown=40;ver();rend()};
  $('mas').onclick=()=>{shown+=40;rend()};for(const k of['q','amb','tema','tipo','desde','km'])$(k).addEventListener('input',calc);
  modo(false);calc();new ResizeObserver(()=>map.invalidateSize()).observe($('map'));
  self.claude?.hot?.snapshot?.(()=>({poly,tier,q:$('q').value,amb:$('amb').value,tema:$('tema').value,tipo:$('tipo').value,desde:$('desde').value,km:$('km').value}));
@@ -168,6 +174,7 @@ const bib=()=>sel.map(([r],i)=>{const a=r[1].replace(/ et al\.$/,' and others').
 const csv=()=>{const c=s=>{s=String(s??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};return '\ufeff'+['nivel,titulo,autores,anio,revista,tipo,temas,sitio,distancia_km,doi_o_enlace,licencia',...sel.map(([r,s,d])=>[TI[tier],r[0],r[1],r[2],rev(r[3]),r[8],r[7].map(i=>T[i]).join('; '),s,d==null?'':Math.round(d),r[4],r[12]||''].map(c).join(','))].join('\r\n')};
 let D=null;self.claude?.use?.('downloads').then(d=>D=d).catch(()=>{});
 async function exp(n,t){if(!sel.length){$('st').textContent='No hay registros que exportar.';return}try{if(D){await D.save({filename:n,data:t});$('st').textContent=`${sel.length} registros exportados.`}else{const e=document.createElement('a');e.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));e.download=n;document.body.append(e);e.click();e.remove();setTimeout(()=>URL.revokeObjectURL(e.href),5e3);$('st').textContent=`${sel.length} registros exportados.`}}catch{$('st').textContent='No se completó la exportación.'}}
+{const g=$('guia'),v=$('gv');$('bGuia').onclick=()=>{g.showModal();v.play().catch(()=>{})};$('gx').onclick=()=>g.close();g.addEventListener('close',()=>v.pause());g.addEventListener('click',e=>{if(e.target===g)g.close()})}
 $('bBib').onclick=()=>exp('antecedentes.bib',bib());$('bCsv').onclick=()=>exp('antecedentes.csv',csv());
 const h=self.claude?.hot;h?.ready?h.ready(go):go(h?.data);
 }</script></body></html>
