@@ -57,11 +57,13 @@ header{padding-block:28px 14px;display:flex;justify-content:space-between;align-
 #lista{list-style:none;margin:0;padding:0}#lista li{padding:15px 0;border-top:1px solid var(--line)}
 #lista a{font-weight:600;line-height:1.35;color:var(--ink);text-decoration:none}#lista a:hover{color:var(--link);text-decoration:underline;text-underline-offset:3px}
 #lista div{font-size:15px;color:var(--mut);margin-top:3px}#lista .s{color:var(--link)}
+#av{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:15px}#av[hidden]{display:none}#avt{flex:1 1 170px;font-weight:500}#avs{flex-basis:100%;font-size:14px;color:var(--mut)}#avb{background:var(--ac);color:#fff}#avb:hover{background:#0062c4}
 #nota{font-size:15px;color:var(--mut);margin-bottom:14px}#mas{width:100%;margin-top:8px}
 </style>
 <section id="res" class="pad">
 <div class="tabs" id="tabs"></div><p id="nota"></p>
 <div class="fil"><input id="q" type="search" placeholder="Buscar en título, autor, dirección o revista" aria-label="Buscar en título, autor, dirección o revista">
+<div id="av" hidden><p role="status" id="avt"></p><button id="avb"></button><p id="avs"></p></div>
 <label>Ámbito<select id="amb"><option value="1" selected>Naturaleza y ambiente</option><option value="0">Sociedad, salud y otros</option><option value="">Todo</option></select></label>
 <label>Tema<select id="tema"><option value="">Todos</option></select></label>
 <label>Tipo<select id="tipo"><option value="">Todos</option></select></label>
@@ -94,19 +96,36 @@ const inside=(la,lo,p)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){
 const dist=(la,lo,p)=>{if(inside(la,lo,p))return 0;const kx=111.32*Math.cos(la*Math.PI/180),ky=110.57;let m=1e9;for(let i=0,j=p.length-1;i<p.length;j=i++){const x1=(p[j][1]-lo)*kx,y1=(p[j][0]-la)*ky,x2=(p[i][1]-lo)*kx,y2=(p[i][0]-la)*ky,dx=x2-x1,dy=y2-y1,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,-(x1*dx+y1*dy)/l)):0;m=Math.min(m,Math.hypot(x1+t*dx,y1+t*dy))}return m};
 const cruza=(b,p)=>{const a=p.map(v=>v[0]),o=p.map(v=>v[1]);return Math.min(...a)<b[2]&&Math.max(...a)>b[0]&&Math.min(...o)<b[3]&&Math.max(...o)>b[1]};
 const liga=u=>/^https?:\/\//.test(u)?esc(u):'https://doi.org/'+encodeURI(u).replace(/[#?"'<>]/g,encodeURIComponent);
-const TI=['En el área','Cerca','Regional','Posibles'],NO=['El título nombra un lugar que cae dentro del polígono.','El título nombra un lugar fuera del polígono, dentro de la distancia elegida.','Trabajos de región amplia, como «Pacífico mexicano», que se cruzan con el polígono.','El lugar solo se menciona en el resumen. Conviene revisarlos.'];
-function filt(){const q=nrm($('q').value).split(/\s+/).filter(Boolean),t=$('tema').value,y=+$('desde').value||0,ti=$('tipo').value,am=$('amb').value;return R.filter(r=>(t===''||r[7].includes(+t))&&(!ti||r[8]===ti||(ti==='Tesis'&&r[8]==='Tesis probable'))&&(am===''||r[11]===+am)&&(!y||r[2]>=y)&&q.every(w=>r.n.includes(w)))}
-let sets=[[],[],[],[]];
-function calc(){const km=+$('km').value,D=P.map(p=>dist(p[1],p[2],poly)),C=G.map(g=>cruza(g[1],poly));sets=[[],[],[],[]];
- for(const r of filt()){const a=r[5].filter(i=>D[i]===0),b=r[5].filter(i=>D[i]<=km).sort((x,y)=>D[x]-D[y]);
+const TI=['En el área','Cerca','Regional','Posibles','Todo México'],NO=['El título nombra un lugar que cae dentro del polígono.','El título nombra un lugar fuera del polígono, dentro de la distancia elegida.','Trabajos de región amplia, como «Pacífico mexicano», que se cruzan con el polígono.','El lugar solo se menciona en el resumen. Conviene revisarlos.','Todos los trabajos que coinciden con tu búsqueda, sin importar el polígono.'];
+// Búsqueda: cada palabra acepta singular, plural y género; el glosario agrega sinónimos en español e inglés.
+const VAC=new Set('a al con de del el en entre la las los para por sobre su un una y and at by for from in of on the with'.split(' ')),GEN=new Set('zona zonas area areas zone zones'.split(' '));
+const pal=s=>nrm(s).split(/[^a-z0-9]+/).filter(w=>w&&!VAC.has(w)),raiz=w=>{const a=w.replace(/s$/,'').replace(/[aoe]$/,'');return a.length<4?w:a},rx=w=>raiz(w)+'(?:[aoe]s?|s)?',NEX='[^a-z0-9]+(?:(?:de|del|la|las|los|el|of|the)[^a-z0-9]+)*';
+const frase=v=>{const[a,no]=v.split('!');return pal(a).map(rx).join(NEX)+(no?`(?!${NEX}${rx(pal(no)[0])})`:'')};
+let GL=[],VIS=[];
+const glos=o=>Object.values(o).flat().flatMap(v=>v.map(x=>({k:pal(x.split('!')[0]).map(raiz),v}))).sort((a,b)=>b.k.length-a.k.length);
+function consulta(s){VIS=[];const lit=s.trim().match(/^["“«](.+)["”»]$/);if(lit){const t=nrm(lit[1].trim());return n=>n.includes(t)}
+ const w=pal(s);let cl=[];for(let i=0;i<w.length;){const hit=GL.filter(g=>g.k.length&&g.k.every((k,j)=>w[i+j]&&raiz(w[i+j])===k));
+  if(hit.length){const m=hit[0].k.length,p=w.slice(i,i+m),vs=[...new Set(hit.filter(g=>g.k.length===m).flatMap(g=>g.v))],k0=p.map(raiz).join(' ');
+   VIS.push(...vs.map(v=>v.split('!')[0].trim()).filter(v=>pal(v).map(raiz).join(' ')!==k0));cl.push({p,g:1,r:RegExp('\\b(?:'+vs.map(frase).join('|')+')\\b')});i+=m}
+  else{cl.push({p:[w[i]],r:RegExp('\\b'+rx(w[i])+'\\b')});i++}}
+ const util=cl.filter(c=>!(c.p.length===1&&GEN.has(c.p[0])));if(util.length)cl=util;VIS=[...new Set(VIS)];
+ for(const c of cl)c.i=c.p.some(x=>c.g&&x.length<5)?[]:c.p.map(x=>RegExp('\\b'+x)); // inicio de palabra; las muy cortas, solo completas
+ return n=>cl.every(c=>c.r.test(n)||c.i.length&&c.i.every(x=>x.test(n)))}
+function filt(){const q=consulta($('q').value),t=$('tema').value,y=+$('desde').value||0,ti=$('tipo').value,am=$('amb').value;return R.filter(r=>(t===''||r[7].includes(+t))&&(!ti||r[8]===ti||(ti==='Tesis'&&r[8]==='Tesis probable'))&&(am===''||r[11]===+am)&&(!y||r[2]>=y)&&q(r.n))}
+let sets=[[],[],[],[],[]];
+function calc(){const km=+$('km').value,D=P.map(p=>dist(p[1],p[2],poly)),C=G.map(g=>cruza(g[1],poly));sets=[[],[],[],[],[]];
+ for(const r of filt()){sets[4].push([r,r[5].length?r[5].map(i=>P[i][0]).join(', '):r[9].length?'Regional: '+r[9].map(i=>G[i][0]).join(', '):'Posible: '+r[6].map(i=>P[i][0]).join(', '),null]);const a=r[5].filter(i=>D[i]===0),b=r[5].filter(i=>D[i]<=km).sort((x,y)=>D[x]-D[y]);
   if(a.length)sets[0].push([r,a.map(i=>P[i][0]).join(', '),0]);else if(b.length)sets[1].push([r,P[b[0]][0],D[b[0]]]);
   else{const g=r[9].filter(i=>C[i]);if(g.length)sets[2].push([r,g.map(i=>G[i][0]).join(', '),null]);else{const s=r[6].filter(i=>D[i]===0);if(s.length)sets[3].push([r,s.map(i=>P[i][0]).join(', '),0])}}}
  sets[1].sort((x,y)=>x[2]-y[2]);
  marks.forEach((m,i)=>m.setStyle({fillColor:D[i]===0?css('ac'):css('bg'),fillOpacity:D[i]===0?.95:D[i]<=km?.9:.6}));shown=40;rend()}
-function rend(){$('tabs').innerHTML=TI.map((t,i)=>`<button data-i="${i}" class="${i===tier?'on':''}" aria-pressed="${i===tier}"><b>${sets[i].length}</b>${t}</button>`).join('');$('nota').textContent=NO[tier];
+function rend(){$('tabs').innerHTML=TI.slice(0,4).map((t,i)=>`<button data-i="${i}" class="${i===tier?'on':''}" aria-pressed="${i===tier}"><b>${sets[i].length}</b>${t}</button>`).join('');$('nota').textContent=NO[tier];aviso();
  sel=sets[tier];$('lista').innerHTML=sel.slice(0,shown).map(([r,s,d])=>`<li><a href="${r[4]?liga(r[4]):'https://www.google.com/search?q='+encodeURIComponent('"'+r[0]+'" UAM Iztapalapa')}" target="_blank" rel="noopener">${esc(r[0])}</a><div>${esc(r[1])} (${esc(r[2]??'s. f.')}). ${esc(rev(r[3]))}${r[8]!=='Artículo'?' · '+esc(r[8]):''}${r[10]?'. Dirección o asesoría: '+esc(r[10]):''}${r[12]?'. Licencia: '+esc(r[12]):''}</div><div class="s">${esc(s)}${d?` · a ${Math.max(1,Math.round(d))} km`:''}</div></li>`).join('')||'<li>No encontramos registros en esta fuente con estos filtros. Eso no quiere decir que no haya estudios: prueba con las otras pestañas o con un polígono mayor.</li>';
- const L=P.map((p,i)=>[p,marks[i]?.nn||0]).filter(([p])=>inside(p[1],p[2],poly)).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([p])=>'"'+p[3][0]+'"');$('gs').hidden=!L.length;$('gs').href='https://scholar.google.com/scholar?hl=es&q='+encodeURIComponent((L.length>1?'('+L.join(' OR ')+')':L[0]||'')+' '+$('q').value.trim());
+ const L=tier===4?[]:P.map((p,i)=>[p,marks[i]?.nn||0]).filter(([p])=>inside(p[1],p[2],poly)).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([p])=>'"'+p[3][0]+'"');$('gs').hidden=!L.length;$('gs').href='https://scholar.google.com/scholar?hl=es&q='+encodeURIComponent((L.length>1?'('+L.join(' OR ')+')':L[0]||'')+' '+$('q').value.trim());
  $('mas').hidden=sel.length<=shown;$('st').textContent=''}
+function aviso(){const q=$('q').value.trim(),n=sets[0].length,m=sets[4].length,f=x=>x.toLocaleString('es-MX'),ver=q||!sel.length&&tier<4&&!sets[tier].length||tier===4;$('av').hidden=!ver;if(!ver)return;
+ $('avt').textContent=m?`${n?f(n):'Nada'} en tu área, ${f(m)} en todo México.`:'Sin coincidencias en todo México. Prueba con otra palabra o quita filtros.';
+ $('avb').hidden=!m&&tier<4;$('avb').textContent=tier===4?'Volver a mi área':'Ver todo México';$('avs').hidden=!VIS.length;$('avs').textContent='También busca: '+VIS.slice(0,6).join(', ')+(VIS.length>6?` y ${VIS.length-6} más`:'')+'. Usa comillas para buscar solo lo que escribes.'}
 function dib(){lay.clearLayers();const p=drawing?draft:poly;if(!p.length)return;
  (drawing?L.polyline(p,{color:css('ac'),weight:3,dashArray:'6 6'}):L.polygon(p,{color:css('ac'),weight:3,fillColor:css('ac'),fillOpacity:.14,interactive:false})).addTo(lay);
  if(drawing)p.forEach(v=>L.circleMarker(v,{radius:5,color:css('ac'),fillColor:css('bg'),fillOpacity:1,interactive:false}).addTo(lay))}
@@ -118,6 +137,7 @@ async function go(s){try{const[a]=await load('lugares.json','el mapa');P=a.p;G=a
  map=L.map('map',{zoomSnap:.25,minZoom:4,maxZoom:11,attributionControl:true,maxBounds:[[5,-130],[40,-75]]});map.attributionControl.setPrefix('').addAttribution('Base: Natural Earth. Registros: Crossref y repositorios');
  L.geoJSON(a.base,{interactive:false,style:f=>({color:css('coast'),weight:f.properties.m?1.2:.5,fillColor:css(f.properties.m?'land':'land2'),fillOpacity:1})}).addTo(map);
  lay=L.layerGroup().addTo(map);if(s?.poly)poly=s.poly;map.fitBounds(poly,{animate:false,maxZoom:8,padding:[40,40]});
+ GL=glos(await fetch('glosario.json').then(r=>r.ok?r.json():{}).catch(()=>({})));
  R=await load('articulos.json','los registros');for(const r of R)r.n=nrm(r[0]+' '+r[1]+' '+rev(r[3])+' '+(r[10]||''));
  const n=P.map(()=>0);R.forEach(r=>r[5].forEach(i=>n[i]++));
  marks=P.map((p,i)=>L.circleMarker([p[1],p[2]],{radius:4+Math.sqrt(n[i])*.65,color:css('ac'),weight:1.5,fillColor:css('bg'),fillOpacity:.85,bubblingMouseEvents:true}).bindTooltip(`${esc(p[0])}: ${n[i]} registros`).on('click',e=>{if(!drawing)e.target.openTooltip()}).addTo(map));
@@ -130,6 +150,7 @@ async function go(s){try{const[a]=await load('lugares.json','el mapa');P=a.p;G=a
  $('bDraw').onclick=()=>modo(!drawing);$('bUndo').onclick=()=>{draft.pop();dib()};$('bEnd').onclick=fin;
  $('zona').onchange=e=>{if(e.target.value==='')return;poly=Z[e.target.value][1];modo(false);map.fitBounds(poly,{animate:false,maxZoom:8,padding:[40,40]});tier=0;calc();e.target.value=''};
  $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tier=+b.dataset.i;shown=40;rend()}};
+ $('avb').onclick=()=>{tier=tier===4?0:4;shown=40;rend()};
  $('mas').onclick=()=>{shown+=40;rend()};for(const k of['q','amb','tema','tipo','desde','km'])$(k).addEventListener('input',calc);
  modo(false);calc();new ResizeObserver(()=>map.invalidateSize()).observe($('map'));
  self.claude?.hot?.snapshot?.(()=>({poly,tier,q:$('q').value,amb:$('amb').value,tema:$('tema').value,tipo:$('tipo').value,desde:$('desde').value,km:$('km').value}));

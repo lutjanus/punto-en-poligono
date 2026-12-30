@@ -42,3 +42,7 @@ python3 actualizar/actualizar.py --importar filas.json
 Las tesis de la UNAM se obtienen de su servicio OAI-PMH, conforme a sus términos de uso. Cita: Dirección General de Repositorios Universitarios, UNAM. 2019. *Sitio Web Repositorio Institucional UNAM*. México. Disponible en https://repositorio.unam.mx. Los metadatos de la UNAM no pueden usarse con fines comerciales.
 
 Los metadatos provienen de fuentes abiertas y pertenecen a sus autores e instituciones. El código tiene licencia MIT.
+
+## Búsqueda por palabras
+
+La página reconoce singular, plural y género, y suma sinónimos en español e inglés desde `sitio/glosario.json`. Cada renglón es un grupo de términos equivalentes; se puede editar a mano. Las palabras entre comillas se buscan tal cual.
