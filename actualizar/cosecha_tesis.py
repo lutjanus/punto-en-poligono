@@ -17,7 +17,7 @@ import argparse, collections, datetime, html, json, re, subprocess, sys, time, u
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-VERSION = '1.7'
+VERSION = '1.8'
 DESDE = None    # si es 'AAAA-MM-DD', solo pide lo agregado o modificado desde esa fecha
 PAUSA = 1.0      # segundos entre peticiones, para no saturar los servidores
 AQUI = Path(__file__).resolve().parent
@@ -43,6 +43,9 @@ REPOS = {
     'UNACH':  ('http://www.repositorio.unach.mx/oai/request https://repositorio.unach.mx/oai/request http://www.repositorio.unach.mx:8080/oai/request', None),
     'CIBNOR': ('https://cibnor.repositorioinstitucional.mx/oai/request', r'tesis|art[ií]culo|libro|cap[ií]tulo'),
     'UABC':   ('https://repositorioinstitucional.uabc.mx/server/oai/request https://repositorioinstitucional.uabc.mx/oai/request', None),
+    'UAMI':   ('https://bindani.izt.uam.mx/catalog/oai', None),
+    'UAMX':   ('https://repositorio.xoc.uam.mx/oai/request', None),
+    'UAMA':   ('https://zaloamati.azc.uam.mx/server/oai/request https://zaloamati.azc.uam.mx/oai/request', None),
     'UNICACH':('https://repositorio.unicach.mx/oai/request https://repositorio.unicach.mx/server/oai/request http://repositorio.unicach.mx/oai/request', None),
 }
 
@@ -175,7 +178,7 @@ SEDES = {'UABC': ('Ensenada', 'Tijuana'), 'UQROO': ('Cancún', 'Cozumel', 'Bahí
 
 def personas(v):
     v = [limpio(x) for x in v]
-    v = [x for x in v if re.search(r'[^\W\d_]{2}', x)]
+    v = [x for x in v if re.search(r'[^\W\d_]{2}', x) and 'http' not in x]
     return '; '.join(x.title() if x.isupper() else x for x in v[:3])[:160]
 
 
@@ -264,6 +267,9 @@ def leer(rec):
     a = [int(m.group()) for d in g('date') if d[:10] not in ('1969-12-31', '1970-01-01', '1969', '1970') for m in [re.match(r'(1[89]|20)\d\d', d)] if m]
     ids = g('identifier')
     url = next((i for i in ids if '/handle/' in i and i.startswith('http')), next((i for i in ids if i.startswith('http')), ''))
+    if not url:   # algunos solo dan el DOI, sin enlace
+        m = next((m for m in (re.search(r'\b10\.\d{4,9}/\S+', i) for i in ids) if m), None)
+        url = 'https://doi.org/' + m.group() if m else ''
     return dict(id=c.findtext(O + 'identifier'), t=g('title'), a=g('creator'), y=min(a) if a else None,
                 d=' '.join(g('description') + g('coverage')), c=g('contributor'), k=g('type'), u=url)
 
