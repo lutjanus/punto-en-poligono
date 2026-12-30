@@ -48,6 +48,10 @@ REPOS = {
     'UAMA':   ('https://zaloamati.azc.uam.mx/server/oai/request https://zaloamati.azc.uam.mx/oai/request', None),
     'ECOSUR': ('https://ecosur.repositorioinstitucional.mx/oai/request', r'tesis|art[ií]culo|libro|cap[ií]tulo'),
     'UNICACH':('https://repositorio.unicach.mx/oai/request https://repositorio.unicach.mx/server/oai/request http://repositorio.unicach.mx/oai/request', None),
+    'CIAD':   ('https://ciad.repositorioinstitucional.mx/oai/request', r'tesis|art[ií]culo|libro|cap[ií]tulo'),
+    'INECOL': ('https://inecol.repositorioinstitucional.mx/oai/request', r'tesis|art[ií]culo|libro|cap[ií]tulo'),
+    'UJAT':   ('https://ri.ujat.mx/server/oai/request', None),
+    'IMTA':   ('https://repositorio.imta.mx/server/oai/request http://repositorio.imta.mx/oai/request', None),
 }
 
 # nombre|latitud|longitud|variantes (centros aproximados)
@@ -169,12 +173,12 @@ def natural(nt, clave):
         n += 2
     if n or s:
         return n > s or (n == s and fuerte)
-    return clave in ('CICESE', 'IPN', 'IPN2', 'CICY', 'CIBNOR', 'ECOSUR', 'CROSSREF')
+    return clave in ('CICESE', 'IPN', 'IPN2', 'CICY', 'CIBNOR', 'ECOSUR', 'INECOL', 'CROSSREF')
 
 
 # sedes: si solo aparecen en el resumen suelen ser el lugar de edición, no el de estudio
 SEDES = {'UABC': ('Ensenada', 'Tijuana'), 'UQROO': ('Cancún', 'Cozumel', 'Bahía de Chetumal'), 'UAT': ('Tampico',),
-         'UV': ('Coatzacoalcos', 'Tuxpan'), 'COLEF': ('Tijuana',), 'TECNM': ('Tijuana', 'Ensenada', 'Cancún', 'Acapulco'), 'CICESE': ('Ensenada',), 'ECOSUR': ('Bahía de Chetumal',)}
+         'UV': ('Coatzacoalcos', 'Tuxpan'), 'COLEF': ('Tijuana',), 'TECNM': ('Tijuana', 'Ensenada', 'Cancún', 'Acapulco'), 'CICESE': ('Ensenada',), 'ECOSUR': ('Bahía de Chetumal',), 'CIAD': ('Guaymas', 'Mazatlán')}
 
 
 def personas(v):
@@ -330,10 +334,10 @@ def cosechar(clave, saltar=False):
             if '|' in s:
                 q['from'], q['until'] = s.split('|')[1:]
         try:
-            x = pedir(base, intentos=2 if clave in ('CIBNOR', 'ECOSUR') else 5, verb='ListRecords', **q)
+            x = pedir(base, intentos=2 if clave in ('CIBNOR', 'ECOSUR', 'CIAD', 'INECOL') else 5, verb='ListRecords', **q)
             seguidos = 0
         except RuntimeError as e:
-            dos = partir(s) if clave in ('CIBNOR', 'ECOSUR') and not est['tok'] and re.search(r'\((?:18|28|56|92)\)|XML', str(e)) else None
+            dos = partir(s) if clave in ('CIBNOR', 'ECOSUR', 'CIAD', 'INECOL') and not est['tok'] and re.search(r'\((?:18|28|56|92)\)|XML', str(e)) else None
             if dos:
                 print('\n  %s: respuesta demasiado grande; la pido en dos periodos.' % clave)
                 est['sets'][est['i']:est['i'] + 1] = dos
