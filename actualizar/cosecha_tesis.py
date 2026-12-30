@@ -105,13 +105,13 @@ Laguna de Alvarado|18.78|-95.80|Laguna de Alvarado;Alvarado Lagoon;Alvarado, Ver
 Los Tuxtlas y Sontecomapan|18.53|-95.03|Sontecomapan;Los Tuxtlas
 Coatzacoalcos|18.14|-94.42|Coatzacoalcos
 Pantanos de Centla|18.40|-92.65|Pantanos de Centla;Centla
-Laguna de Términos|18.65|-91.55|Laguna de Términos;Términos Lagoon;Terminos Lagoon;Ciudad del Carmen
+Laguna de Términos|18.65|-91.55|Laguna de Términos;Términos Lagoon;Terminos Lagoon;Ciudad del Carmen;Isla Aguada
 Banco de Campeche|21.00|-91.00|Banco de Campeche;Campeche Bank;Sonda de Campeche;Campeche Sound;Bahía de Campeche;Bay of Campeche
 Los Petenes|20.10|-90.50|Los Petenes
 Celestún|20.86|-90.38|Celestún
 Arrecife Alacranes|22.45|-89.68|Arrecife Alacranes;Alacranes Reef;Arrecife Alacrán
-Progreso y Sisal|21.28|-89.75|Progreso, Yucatán;Sisal, Yucatán;Puerto de Sisal;Bajos de Sisal;Playa de Sisal;Sisal beach;Sisal reef;Sisal reefs;Sisal, Mexico;Sisal, Yucatan Peninsula;Litoral de Sisal;Costa de Sisal;Chelem;Dzilam
-Ría Lagartos|21.58|-88.15|Ría Lagartos
+Progreso y Sisal|21.28|-89.75|Progreso, Yucatán;Sisal, Yucatán;Puerto de Sisal;Bajos de Sisal;Playa de Sisal;Sisal beach;Sisal reef;Sisal reefs;Sisal, Mexico;Sisal, Yucatan Peninsula;Litoral de Sisal;Costa de Sisal;Chelem;Dzilam;Telchac Puerto
+Ría Lagartos|21.58|-88.15|Ría Lagartos;El Cuyo, Yucatán
 Holbox y Yalahau|21.50|-87.30|Holbox;Yalahau
 Cancún e Isla Mujeres|21.15|-86.78|Cancún;Isla Mujeres;Nichupté;Isla Contoy
 Puerto Morelos|20.85|-86.87|Puerto Morelos
@@ -158,7 +158,7 @@ PROPIOS = re.compile(r'''canal(es)? de ballenas|ballenas channel|(cuenca|isla|is
 FUERA = re.compile(r'^(portada|front matter|editorial|contents|indice|index|erratum|corrigendum|book review|estacion de|review for|decision letter)|philippin|filipin|morocco|\btexas\b|costa rica|chile\b|cuba\b|\bcolombia\b|\bspain\b|argentin|dominican|honduras|\bperu\b|equator|ecuador|venezuel|guatemala|el salvador|brazil|brasil|panama')
 # ámbito: naturaleza y ambiente frente a sociedad, salud, negocios y demás
 SOC = re.compile(r'''hospital|pacient|clinic|medic|enfermer|diabet|cirug|quirurg|embaraz|obesidad|\bvih\b|\bhiv\b|depresi|psico|cancer|tubercul|epidemi|odont|terap|sindrome|salud|health|empresa|negocio|comercializ|administra|contab|fiscal|\btax|laboral|labor market|maquil|industria manuf|mercadot|market|ventas|recursos humanos|educa|docen|escol|escuel|estudiant|student|school|ensenanza|aprendiz|learning of|universi|alumn|migra(?:nt|cion (?:intern|irreg|labor))|inmigra|deport|genero y|mujeres|women|homicid|violen|narc|crimen|elector|senador|derecho|juridic|legal|penal|identidad|religi|iglesia|literat|novela|music|musica|arte\b|cinema|arquitect|vivienda|housing|urban|ciudad de|transporte|vial|trafico|software|automatiz|comunicaciones|bancari|competitiv|calidad en el servicio|hotel|gastronom|entrevista|histori(?:a|co|cal)|colonial|prehisp|arqueolog|archaeolog|maya\b|linguist|traducc|translation|entonacion''')
-NAT = re.compile(r'''marin|costa|coster[oa]|oleaje|batimetr|bathymetr|altimetr|coastal|oceano|ocean|\bmar\b|\bsea\b|playa|beach|bahia|\bbay\b|laguna|lagoon|golfo|gulf|arrecif|reef|estero|estuar|isla\b|island|ecolog|ecosist|biodivers|especie|species|fauna|flora|vegeta|habitat|taxon|poblacional|population (?:struct|dynam|gen)|genetic|filogen|phylog|diversidad|diversity|abundan|distribucion|distribution|ambient|environment|contamin|pollut|clima|climat|huracan|hurricane|sismic|seismic|geolog|geofis|geophys|geoquim|geochem|tecton|falla|fault|cuenca|basin|sediment|acuifer|aquifer|hidrol|hydrol|agua|water|suelo|soil|erosion|conserv|reserva de la bio|biosphere|area natural|sustentab|sostenib|sustainab|vulnerab|bosque|forest|cultivo de|acuicult|reptil|anfib|insect|mamifer|mammal|murcielag|\bbats?\b|parasit|bacteri|microb|crecimiento de|reproduc|new record|nuevo registro|paleo|isotop|volcan|inundac|flood|mesozo|cretac|jurass|miocen|pliocen|pleistocen|paleomag|remagnet|\balga|alginat|botan|rocky|rocoso''')
+NAT = re.compile(r'''marin|costa|coster[oa]|oleaje|otolit|batimetr|bathymetr|altimetr|coastal|oceano|ocean|\bmar\b|\bsea\b|playa|beach|bahia|\bbay\b|laguna|lagoon|golfo|gulf|arrecif|reef|estero|estuar|isla\b|island|ecolog|ecosist|biodivers|especie|species|fauna|flora|vegeta|habitat|taxon|poblacional|population (?:struct|dynam|gen)|genetic|filogen|phylog|diversidad|diversity|abundan|distribucion|distribution|ambient|environment|contamin|pollut|clima|climat|huracan|hurricane|sismic|seismic|geolog|geofis|geophys|geoquim|geochem|tecton|falla|fault|cuenca|basin|sediment|acuifer|aquifer|hidrol|hydrol|agua|water|suelo|soil|erosion|conserv|reserva de la bio|biosphere|area natural|sustentab|sostenib|sustainab|vulnerab|bosque|forest|cultivo de|acuicult|reptil|anfib|insect|mamifer|mammal|murcielag|\bbats?\b|parasit|bacteri|microb|crecimiento de|reproduc|new record|nuevo registro|paleo|isotop|volcan|inundac|flood|mesozo|cretac|jurass|miocen|pliocen|pleistocen|paleomag|remagnet|\balga|alginat|botan|rocky|rocoso''')
 
 
 def natural(nt, clave):
