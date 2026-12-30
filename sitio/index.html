@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MapsAntecedentes</title>
+<link rel="icon" type="image/png" href="logo.png"><link rel="apple-touch-icon" href="logo.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://mapsantecedentes.netlify.app/"><meta property="og:title" content="MapsAntecedentes">
+<meta property="og:description" content="Dibuja tu área de estudio y encuentra los artículos y tesis hechos ahí. Un proyecto de SIGALT. #DiloConMapas">
+<meta property="og:image" content="https://mapsantecedentes.netlify.app/vista.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Mapa interactivo para buscar antecedentes científicos por lugar en las costas y mares de México. Se dibuja un polígono y aparecen los trabajos ubicados dentro, cerca o en la región, con filtros por tema, año y tipo, y exportación a BibTeX y CSV. Diseño claro y minimalista. Buscador geográfico de literatura, similar a JournalMap.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
@@ -9,7 +13,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,"Helvetica Neue",sans-serif;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,"Helvetica Neue",sans-serif;font-weight:600;letter-spacing:-.022em}
-h1{font-size:clamp(30px,4.4vw,44px);line-height:1.08;margin:0}
+h1{font-size:clamp(22px,7.4vw,44px);line-height:1.08;margin:0}
 h2{font-size:28px;line-height:1.14;margin:0 0 20px}
 p{margin:0;max-width:66ch}a{color:var(--link)}
 button,select,input{font:inherit;font-size:16px;letter-spacing:inherit;min-height:44px;color:var(--ink);background-color:var(--campo);border:0;border-radius:11px;padding:8px 14px}
@@ -22,7 +26,7 @@ button{cursor:pointer;font-weight:500;border-radius:980px;padding-inline:20px}bu
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{padding-block:28px 14px;display:grid;gap:4px}header p{font-size:19px;color:var(--mut)}
+header{padding-block:28px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}header img,footer img{display:block}header a{flex:none;border-radius:50%}@media(max-width:480px){header{gap:12px}header img{width:44px;height:44px}}header p{margin-top:4px}header p{font-size:19px;color:var(--mut)}
 #app{display:grid;grid-template-columns:minmax(0,1fr)}
 #map{height:54vh;min-height:340px;background:var(--sea);z-index:0}
 .bar{display:flex;flex-wrap:wrap;gap:8px;padding-block:8px 6px}
@@ -35,7 +39,7 @@ header{padding-block:28px 14px;display:grid;gap:4px}header p{font-size:19px;colo
 .leaflet-container .leaflet-control-attribution{font-size:11px;color:var(--mut);background:rgb(255 255 255/.75)}
 .draw{cursor:crosshair}
 </style>
-<header class="pad"><h1>MapsAntecedentes</h1><p>Dibuja tu área de estudio y mira qué se ha publicado ahí.</p></header>
+<header class="pad"><div><h1>MapsAntecedentes</h1><p>Dibuja tu área de estudio y mira qué se ha publicado ahí.</p></div><a href="https://www.sigalt.com" target="_blank" rel="noopener"><img src="logo.png" alt="SIGALT" width="56" height="56"></a></header>
 <main id="app"><div id="left">
 <div class="bar pad"><button id="bDraw" class="on">Dibujar polígono</button><button id="bUndo" hidden>Deshacer punto</button><button id="bEnd" hidden>Cerrar polígono</button>
 <select id="zona" aria-label="Ir a una zona de ejemplo"><option value="">Zonas de ejemplo</option></select></div>
@@ -75,6 +79,10 @@ header{padding-block:28px 14px;display:grid;gap:4px}header p{font-size:19px;colo
 <p><b>Ámbito y tipo.</b> El ámbito se asigna por palabras del título y puede fallar. «Tesis probable» son trabajos de la UABC, que no declara el tipo de documento.</p>
 <p><b>Posibles.</b> El lugar aparece solo en el resumen: puede ser el sitio de estudio o una simple mención. Hay que revisarlos.</p>
 <p><b>Sin resultados no significa sin estudios.</b> Solo indica que no hay registros en esta fuente con los nombres de lugar que se buscaron.</p></div></section>
+<style>
+footer{background:var(--gris);padding-block:0 40px}footer>div{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;font-size:15px;color:var(--mut)}footer a{text-decoration:none}footer a:hover{text-decoration:underline}footer b{margin-left:auto;font-size:19px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}@media(max-width:480px){footer b{margin-left:0;flex-basis:100%}}
+</style>
+<footer class="pad"><div><img src="logo.png" alt="" width="40" height="40"><span>Un proyecto de <a href="https://www.sigalt.com" target="_blank" rel="noopener">SIGALT</a></span><b>#DiloConMapas</b></div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nrm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
