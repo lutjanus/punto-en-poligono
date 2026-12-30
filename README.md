@@ -1,0 +1,35 @@
+# Punto en polígono
+
+Mapa para buscar antecedentes por lugar: se dibuja un polígono sobre las costas y mares de México y aparecen los artículos y tesis hechos ahí, con filtros por ámbito, tema, tipo y año, y exportación a BibTeX y CSV.
+
+## Fuentes
+
+- Crossref: trabajos con DOI.
+- Repositorios institucionales (OAI-PMH): CICESE, IPN (CICIMAR y CIIDIR), UABC, UdeG (CUCBA y CUCosta), UV, UQROO, COLEF, UAT, CICY, CIBNOR y TecNM (los dos últimos, incompletos).
+- Pendientes: UAGro, UAS, UNACH, UNICACH, UMAR y EPOMEX.
+
+## Cómo se ubica cada trabajo
+
+Por el nombre del lugar. Si aparece en el título, el trabajo se coloca en ese sitio. Si solo aparece en el resumen, queda como «Posible». Si el título nombra una región amplia, queda como «Regional». Las coordenadas son centros aproximados de cada sitio, no las estaciones de muestreo. Un trabajo que no nombra su lugar no aparece.
+
+El ámbito (naturaleza y ambiente, o sociedad, salud y otros) se asigna por palabras del título y puede fallar. «Tesis probable» son trabajos de la UABC, que no declara el tipo de documento.
+
+## Actualización
+
+El día 2 de cada mes, GitHub Actions busca lo nuevo en todas las fuentes, lo agrega a `sitio/articulos.json` y deja un resumen en `novedades/`. Netlify publica el cambio. También se puede correr a mano en la pestaña Actions, «Actualizar el mapa», «Run workflow».
+
+Para agregar una cosecha hecha en otra computadora:
+
+```bash
+python3 actualizar/actualizar.py --importar salida/tesis_ubicadas.json
+```
+
+## Carpetas
+
+| Carpeta | Contenido |
+|---|---|
+| `sitio/` | La página y sus datos; es lo que publica Netlify |
+| `actualizar/` | Cosecha, depuración y actualización (Python 3.8+ y curl, sin instalar nada) |
+| `novedades/` | Resumen de cada actualización |
+
+Los metadatos provienen de fuentes abiertas y pertenecen a sus autores e instituciones. El código tiene licencia MIT.

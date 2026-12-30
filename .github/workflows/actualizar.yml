@@ -1,0 +1,39 @@
+name: Actualizar el mapa
+
+on:
+  schedule:
+    - cron: "17 9 2 * *"   # día 2 de cada mes, 3:17 de la mañana en el centro de México
+  workflow_dispatch:
+    inputs:
+      solo:
+        description: "Fuentes separadas por coma (vacío = todas)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency: actualizar
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Buscar trabajos nuevos
+        env:
+          SOLO: ${{ inputs.solo }}
+        run: python actualizar/actualizar.py --solo "$SOLO"
+      - name: Mostrar el resumen
+        run: cat "$(ls novedades/*.md | tail -1)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sitio/articulos.json actualizar/estado.json novedades
+          git diff --cached --quiet || git commit -m "Actualización $(date +%F)"
+          git pull --rebase
+          git push
