@@ -1,10 +1,17 @@
 {
- "tok": "oai_dc///TesiUNAM/79",
- "leidas": 7800,
+ "tok": "oai_dc///TesiUNAM/1787",
+ "leidas": 177900,
  "desde": null,
  "inicio": "2026-12-30",
  "completo": false,
  "huecos": [
-  "oai_dc///TesiUNAM/30"
+  "oai_dc///TesiUNAM/30",
+  "oai_dc///TesiUNAM/178",
+  "oai_dc///TesiUNAM/216",
+  "oai_dc///TesiUNAM/366",
+  "oai_dc///TesiUNAM/636",
+  "oai_dc///TesiUNAM/1287",
+  "oai_dc///TesiUNAM/1655",
+  "oai_dc///TesiUNAM/1786"
  ]
 }
