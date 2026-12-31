@@ -27,13 +27,15 @@ jobs:
         env:
           SOLO: ${{ inputs.solo }}
         run: python actualizar/actualizar.py --solo "$SOLO"
+      - name: Nombres completos de los autores
+        run: python actualizar/autores.py || true
       - name: Mostrar el resumen
         run: cat "$(ls novedades/*.md | tail -1)" >> "$GITHUB_STEP_SUMMARY"
       - name: Guardar
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sitio/articulos.json sitio/index.html actualizar/estado.json novedades
+          git add sitio/articulos.json sitio/autores.json sitio/index.html actualizar/estado.json novedades
           git diff --cached --quiet || git commit -m "Actualización $(date +%F)"
           git pull --rebase
           git push
