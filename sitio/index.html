@@ -34,7 +34,7 @@ header p{font-size:19px;color:var(--mut)}
 .bar{display:flex;flex-wrap:wrap;gap:8px;padding-block:8px 6px}
 #zona{flex:1 1 150px;max-width:300px}
 #msg{padding-block:4px 12px;font-size:15px;color:var(--mut)}
-@media(min-width:900px){#app{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}#left{position:sticky;top:0;align-self:start;padding-bottom:18px}#map{height:calc(100vh - 150px);margin-left:3vw;border-radius:18px;overflow:hidden}#left .pad{padding-right:0}}
+@media(min-width:900px){#map{height:58vh;margin-inline:max(18px,3vw);border-radius:18px;overflow:hidden}}
 .leaflet-container{font:inherit}.leaflet-tooltip{font-size:14px;color:var(--ink);border:0;border-radius:10px;padding:7px 11px;box-shadow:0 2px 14px rgb(0 0 0/.16)}
 .leaflet-container .leaflet-bar{border:0;border-radius:11px;overflow:hidden;box-shadow:0 1px 6px rgb(0 0 0/.16)}
 .leaflet-container .leaflet-bar a{width:40px;height:40px;line-height:40px;font-weight:400;color:var(--ink);border-color:var(--line)}
@@ -49,7 +49,7 @@ header p{font-size:19px;color:var(--mut)}
 <div id="msg" class="pad" role="status">Cargando el mapa y los registros…</div>
 <div id="map" aria-label="Mapa de las costas de México"></div></div>
 <style>
-#res{padding-block:14px 48px}@media(min-width:900px){#res{padding-top:8px}}
+#res{padding-block:14px 48px}@media(min-width:900px){#res{padding-top:22px}}
 #tabs[hidden]{display:none}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-bottom:12px;padding:3px;background:var(--campo);border-radius:14px}
 .tabs button{padding:8px 2px;line-height:1.2;font-weight:400;font-size:14px;background:none;border-radius:11px;color:var(--mut)}
 .tabs b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -62,8 +62,19 @@ header p{font-size:19px;color:var(--mut)}
 #lista div{font-size:15px;color:var(--mut);margin-top:3px}#lista .s{color:var(--link)}
 #av{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:15px}#av[hidden]{display:none}#avt{flex:1 1 170px;font-weight:500}#avs{flex-basis:100%;font-size:14px;color:var(--mut)}#avb{background:var(--ac);color:#fff}#avb:hover{background:#0062c4}
 #nota{font-size:15px;color:var(--mut);margin-bottom:14px}#mas{width:100%;margin-top:8px}
+#res{display:grid;grid-template-columns:minmax(0,1fr)}#vs,#red{display:none}#res.z #vs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:3px;background:var(--campo);border-radius:14px;margin-bottom:14px}
+#vs button{padding:8px 4px;min-height:40px;border-radius:11px;background:none;color:var(--mut)}#vs button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.14)}
+#res.z:not([data-v=lista]) #lis{display:none}#res.z:not([data-v=lista]) #red{display:block}
+#rn{font-size:15px;color:var(--mut);margin-bottom:10px}#rg{background:var(--gris);border-radius:18px;overflow:hidden;min-height:200px}#rg svg{display:block;max-width:100%;height:auto;touch-action:manipulation}
+#rg line{stroke:#c3c8cf}#rg line.t{stroke:#8dbdf0}#rg g{cursor:pointer;outline:none}#rg circle{fill:#a9d0f7;stroke:var(--gris);stroke-width:1.5}#rg .k circle{fill:var(--ac)}#rg circle.h{fill:transparent!important;stroke:none!important}
+#rg text{font-size:12.5px;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--gris);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}#rg text.o{opacity:0}#rg g:hover text.o,#rg g:focus-visible text.o,#rg .hay g.y text.o,#rg .hay.po g.v text.o{opacity:1}
+#rg .hay g:not(.v),#rg .hay line:not(.v){opacity:.16}#rg .hay line.v{stroke:var(--ac)}#rg g.y circle:not(.h),#rg g:focus-visible circle:not(.h){stroke:var(--ink);stroke-width:2.5}
+#rl{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:14px;color:var(--mut)}#rl span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:#a9d0f7;margin-right:6px;vertical-align:-1px}#rl .d1::before{background:var(--ac)}#rl .l0::before,#rl .l1::before{width:18px;height:3px;border-radius:2px;background:#c3c8cf;vertical-align:3px}#rl .l1::before{background:#8dbdf0}
+#ri{margin-top:12px;padding:16px 18px;border-radius:18px;background:var(--gris);font-size:15px}#ri[hidden]{display:none}#ri b{font-size:17px;font-weight:600}#ri p{color:var(--mut);margin:2px 0 12px}#ri button{margin:0 8px 6px 0;background:#e4e4e9}#rv{background:var(--ac)!important;color:#fff}
+#fo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;margin-bottom:12px;border-radius:14px;background:#e8f2fd;font-size:15px;font-weight:500}#fo[hidden]{display:none}#fo button{flex:none;background:#fff}
+@media(min-width:900px){#res{max-width:1500px;width:100%;margin-inline:auto}#res.z{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:auto auto 1fr;column-gap:40px}#ctl{grid-area:1/1/3/2}#res #lis{grid-area:3/1;display:block!important}#res.z #vs{grid-area:1/2;grid-template-columns:repeat(2,minmax(0,1fr));align-self:start}#vs [data-v=lista],#rv{display:none}#res.z #red{display:block!important;grid-area:2/2/4/3}#rs{position:sticky;top:14px}}
 </style>
-<section id="res" class="pad">
+<section id="res" class="pad" data-v="lista"><div id="ctl">
 <div class="tabs" id="tabs"></div><p id="nota"></p>
 <div class="fil"><input id="q" type="search" placeholder="Buscar en título, autor, dirección o revista" aria-label="Buscar en título, autor, dirección o revista">
 <div id="av" hidden><p role="status" id="avt"></p><button id="avb"></button><p id="avs"></p></div>
@@ -72,8 +83,10 @@ header p{font-size:19px;color:var(--mut)}
 <label>Tipo<select id="tipo"><option value="">Todos</option></select></label>
 <label>Desde el año<input id="desde" type="number" min="1800" max="2027" placeholder="1900"></label>
 <label>«Cerca» hasta<select id="km"><option value="25">25 km</option><option value="50" selected>50 km</option><option value="100">100 km</option><option value="200">200 km</option></select></label></div>
-<div class="exp"><button id="bBib">BibTeX</button><button id="bCsv">CSV</button><a id="gs" target="_blank" rel="noopener" hidden>Buscar estos lugares en Google Académico</a><span id="st" role="status"></span></div>
-<ol id="lista"></ol><button id="mas" hidden>Mostrar más</button>
+</div><div id="vs" role="group" aria-label="Ver resultados"><button data-v="lista" aria-pressed="true">Lista</button><button data-v="autor" aria-pressed="false">Autor</button><button data-v="lugar" aria-pressed="false">Lugar</button></div>
+<div id="lis"><div id="fo" hidden><span id="ft" role="status"></span><button id="fq">Quitar</button></div><div class="exp"><button id="bBib">BibTeX</button><button id="bCsv">CSV</button><a id="gs" target="_blank" rel="noopener" hidden>Buscar estos lugares en Google Académico</a><span id="st" role="status"></span></div>
+<ol id="lista"></ol><button id="mas" hidden>Mostrar más</button></div>
+<div id="red"><div id="rs"><p id="rn"></p><div id="rg"></div><div id="rl"></div><div id="ri" hidden aria-live="polite"></div></div></div>
 </section></main>
 <style>
 #met{background:var(--gris);padding-block:48px}#met .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:26px 36px;max-width:1240px;font-size:15px;color:var(--mut)}#met b{color:var(--ink);font-weight:600}
@@ -83,6 +96,7 @@ header p{font-size:19px;color:var(--mut)}
 <p><b>Tesis de la UNAM.</b> Dirección General de Repositorios Universitarios, UNAM. 2019. Sitio Web Repositorio Institucional UNAM. México. Disponible en <a href="https://repositorio.unam.mx" target="_blank" rel="noopener">repositorio.unam.mx</a>. Cada tesis muestra su licencia de uso.</p>
 <p><b>Ubicación.</b> Cada trabajo se asigna por el nombre del lugar en su título. Los puntos son centros aproximados de cada localidad, no estaciones de muestreo.</p>
 <p><b>Ámbito y tipo.</b> El ámbito se asigna por palabras del título y puede fallar. «Tesis probable» son trabajos de la UABC, que no declara el tipo de documento.</p>
+<p><b>Redes.</b> Se arman con los autores y directores que declara cada fuente. Las distintas formas de escribir un nombre se unen de manera automática: puede haber una persona repetida o dos con el mismo nombre juntas.</p>
 <p><b>Posibles.</b> El lugar aparece solo en el resumen: puede ser el sitio de estudio o una simple mención. Hay que revisarlos.</p>
 <p><b>Sin resultados no significa sin estudios.</b> Solo indica que no hay registros en esta fuente con los nombres de lugar que se buscaron.</p></div></section>
 <style>
@@ -132,7 +146,8 @@ function calc(){const km=+$('km').value,D=P.map(p=>dist(p[1],p[2],poly)),C=G.map
  radios();activa=act;if(!drawing)$('msg').textContent=ayuda();shown=40;rend()}
 let activa=false;const ayuda=()=>activa?'El tamaño del círculo indica cuántos trabajos coinciden con tu búsqueda. En gris, los lugares sin coincidencias.':poly.length?'En azul, los lugares dentro del polígono. Toca un punto para ver su nombre.':'Cada círculo es un lugar con estudios. Dibuja un polígono o elige una zona.';
 function rend(){$('tabs').innerHTML=TI.slice(0,4).map((t,i)=>`<button data-i="${i}" class="${i===tier?'on':''}" aria-pressed="${i===tier}"><b>${sets[i].length}</b>${t}</button>`).join('');$('nota').textContent=NO[tier];aviso();
- sel=sets[tier];$('lista').innerHTML=sel.slice(0,shown).map(([r,s,d])=>`<li><a href="${r[4]?liga(r[4]):'https://www.google.com/search?q='+encodeURIComponent('"'+r[0]+'" UAM Iztapalapa')}" target="_blank" rel="noopener">${esc(r[0])}</a><div>${esc(r[1])} (${esc(r[2]??'s. f.')}). ${esc(rev(r[3]))}${r[8]!=='Artículo'?' · '+esc(r[8]):''}${r[10]?'. Dirección o asesoría: '+esc(r[10]):''}${r[12]?'. Licencia: '+esc(r[12]):''}</div><div class="s">${esc(s)}${d?` · a ${Math.max(1,Math.round(d))} km`:''}</div></li>`).join('')||'<li>No encontramos registros en esta fuente con estos filtros. Eso no quiere decir que no haya estudios: prueba con las otras pestañas o con un polígono mayor.</li>';
+ foco=null;$('res').classList.toggle('z',!!poly.length);if(!poly.length)$('res').dataset.v=panel='lista';lista();red()}
+function lista(){sel=foco?sets[tier].filter(([r])=>foco.s.has(r)):sets[tier];$('fo').hidden=!foco;$('ft').textContent=foco?`${foco.t} (${sel.length})`:'';$('lista').innerHTML=sel.slice(0,shown).map(([r,s,d])=>`<li><a href="${r[4]?liga(r[4]):'https://www.google.com/search?q='+encodeURIComponent('"'+r[0]+'" UAM Iztapalapa')}" target="_blank" rel="noopener">${esc(r[0])}</a><div>${esc(r[1])} (${esc(r[2]??'s. f.')}). ${esc(rev(r[3]))}${r[8]!=='Artículo'?' · '+esc(r[8]):''}${r[10]?'. Dirección o asesoría: '+esc(r[10]):''}${r[12]?'. Licencia: '+esc(r[12]):''}</div><div class="s">${esc(s)}${d?` · a ${Math.max(1,Math.round(d))} km`:''}</div></li>`).join('')||'<li>No encontramos registros en esta fuente con estos filtros. Eso no quiere decir que no haya estudios: prueba con las otras pestañas o con un polígono mayor.</li>';
  const L=tier===4?[]:P.map((p,i)=>[p,marks[i]?.nn||0]).filter(([p])=>inside(p[1],p[2],poly)).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([p])=>'"'+p[3][0]+'"');$('gs').hidden=!L.length;$('gs').href='https://scholar.google.com/scholar?hl=es&q='+encodeURIComponent((L.length>1?'('+L.join(' OR ')+')':L[0]||'')+' '+$('q').value.trim());
  $('mas').hidden=sel.length<=shown;$('st').textContent=''}
 function aviso(){const q=$('q').value.trim(),n=sets[0].length,m=sets[4].length,f=x=>x.toLocaleString('es-MX'),hay=poly.length;$('av').hidden=!hay&&!q;$('tabs').hidden=!hay;$('nota').textContent=hay?NO[tier]:'Estás viendo todo México. Dibuja un polígono o elige una zona para ver solo lo de ahí.';if(!hay&&!q)return;
@@ -165,14 +180,80 @@ async function go(s){try{const[a]=await load('lugares.json','el mapa');P=a.p;G=a
  $('zona').onchange=e=>{if(e.target.value==='')return;poly=Z[e.target.value][1];modo(false);tier=0;ver();calc();e.target.value=''};
  $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tier=+b.dataset.i;shown=40;rend()}};
  $('avb').onclick=()=>{tier=tier===4?0:4;shown=40;ver();rend()};
- $('mas').onclick=()=>{shown+=40;rend()};for(const k of['q','amb','tema','tipo','desde','km'])$(k).addEventListener('input',calc);
- modo(false);calc();new ResizeObserver(()=>map.invalidateSize()).observe($('map'));
+ $('mas').onclick=()=>{shown+=40;lista()};for(const k of['q','amb','tema','tipo','desde','km'])$(k).addEventListener('input',calc);
+ $('vs').onclick=e=>{const b=e.target.closest('button');if(b)cambia(b.dataset.v)};$('fq').onclick=()=>elige(null);
+ const nodo=e=>{const g=e.target.closest?.('g');return g?RD.L[g.dataset.n]:null};$('rg').onclick=e=>{const a=nodo(e);elige(a===pres?null:a)};$('rg').onkeydown=e=>{const a=nodo(e);if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();elige(a)}};
+ $('rg').onpointerover=e=>{if(!pres&&e.pointerType==='mouse')marca(nodo(e))};$('rg').onpointerleave=()=>{if(!pres)marca(null)};
+ modo(false);calc();new ResizeObserver(()=>map.invalidateSize()).observe($('map'));let aw=0;new ResizeObserver(()=>{const w=$('rg').clientWidth;if(w&&Math.abs(w-aw)>24){aw=w;red()}}).observe($('rg'));
+ // los nombres completos llegan después: sirven para la red, para buscar coautores y para BibTeX
+ fetch('autores.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>{AU=d;for(const r of R){const v=AU[String(r[4]).toLowerCase()]||AU[r[4]];if(v)r.n+=' '+nrm(v.join(' '))}personas();if($('q').value.trim())calc();else red()});
  self.claude?.hot?.snapshot?.(()=>({poly,tier,q:$('q').value,amb:$('amb').value,tema:$('tema').value,tipo:$('tipo').value,desde:$('desde').value,km:$('km').value}));
 }catch(e){$('msg').textContent='No se pudieron cargar los datos. Vuelve a abrir la página.';console.error(e)}}
 const rev=s=>s.replace(/UAM([IXA])$/,(m,u)=>'UAM '+{I:'Iztapalapa',X:'Xochimilco',A:'Azcapotzalco'}[u]);
-const bib=()=>sel.map(([r],i)=>{const a=r[1].replace(/ et al\.$/,' and others').replace(' y ',' and '),b=s=>String(s??'').replace(/[{}\\]/g,'').replace(/([&%$#_])/g,'\\$1');return `@${r[8]==='Artículo'?'article':'misc'}{${nrm(r[1]).replace(/[^a-z].*/,'')||'anon'}${r[2]||''}_${i+1},\n  title = {{${b(r[0])}}},\n  author = {${b(a)}},\n  year = {${r[2]||''}},\n  journal = {${b(rev(r[3]))}}${r[4]?`,\n  ${/^http/.test(r[4])?'url':'doi'} = {${r[4]}}`:''}${r[12]?`,\n  note = {Licencia ${r[12]}. Repositorio Institucional UNAM}`:''}\n}`}).join('\n\n');
+const bib=()=>sel.map(([r],i)=>{const v=AU&&(AU[String(r[4]).toLowerCase()]||AU[r[4]]),a=v&&v.length?v.join(' and '):r[1].replace(/ et al\.$/,' and others').replace(' y ',' and '),b=s=>String(s??'').replace(/[{}\\]/g,'').replace(/([&%$#_])/g,'\\$1');return `@${r[8]==='Artículo'?'article':'misc'}{${nrm(r[1]).replace(/[^a-z].*/,'')||'anon'}${r[2]||''}_${i+1},\n  title = {{${b(r[0])}}},\n  author = {${b(a)}},\n  year = {${r[2]||''}},\n  journal = {${b(rev(r[3]))}}${r[4]?`,\n  ${/^http/.test(r[4])?'url':'doi'} = {${r[4]}}`:''}${r[12]?`,\n  note = {Licencia ${r[12]}. Repositorio Institucional UNAM}`:''}\n}`}).join('\n\n');
 const csv=()=>{const c=s=>{s=String(s??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};return '\ufeff'+['nivel,titulo,autores,anio,revista,tipo,temas,sitio,distancia_km,doi_o_enlace,licencia',...sel.map(([r,s,d])=>[TI[tier],r[0],r[1],r[2],rev(r[3]),r[8],r[7].map(i=>T[i]).join('; '),s,d==null?'':Math.round(d),r[4],r[12]||''].map(c).join(','))].join('\r\n')};
 let D=null;self.claude?.use?.('downloads').then(d=>D=d).catch(()=>{});
+// ---------- redes de autores y de lugares
+let AU=null,PER=null,vista='autor',foco=null; // AU: nombres completos; PER: personas ya unificadas; foco: {t:titulo,s:Set de trabajos}
+const PART=new Set('de del la las los y e da do dos van von der den san santa'.split(' ')),INST=/universidad|university|instituto|institute|facultad|departamento|centro de|secretaria|comision|programa|posgrado|laborator|colegio|gobierno|society|consorcio|biblioteca/;
+const partes=s=>{s=s.replace(/\([^)]*\)|\bORCID\b.*|\b(dra?|m\.? ?en ?c|biol|ing|lic)\.\s/gi,' ').replace(/[;.]\s*$/,'').replace(/\s+/g,' ').trim();if(!s||INST.test(nrm(s))||/\d/.test(s))return null;
+ const tk=x=>nrm(x).replace(/\b([a-z])\.?(?=[a-z]\.)/g,'$1 ').split(/[^a-z]+/).filter(w=>w&&!PART.has(w));let a,g,A,H;const c=s.indexOf(',');
+ if(c>0){A=s.slice(0,c).trim();H=s.slice(c+1).replace(/,.*/,'').trim();a=tk(A);g=tk(/^[A-ZÁÉÍÓÚÑ]{2,3}$/.test(H)&&A!==A.toUpperCase()?H.split('').join(' '):H)}
+ else{const w=s.split(' '),n=w.filter(x=>!PART.has(nrm(x)));if(n.length<2)return null;let k=n.length>2&&nrm(n[n.length-2]).replace(/\W/g,'').length>1?2:1,i=w.length;for(;k&&i>1;){i--;if(!PART.has(nrm(w[i])))k--}while(i>1&&PART.has(nrm(w[i-1])))i--;A=w.slice(i).join(' ');H=w.slice(0,i).join(' ');a=tk(A);g=tk(H)}
+ return a.length&&g.length?{a,g,A,H}:null};
+const ig=(x,y)=>x===y||(x.length===1||y.length===1)&&x[0]===y[0];
+// compatibles: mismo primer apellido, segundo apellido igual o ausente, y nombres que no se contradicen
+const casan=(p,q)=>{const x=p.a[1],y=q.a[1];if(x&&y&&!ig(x,y))return 0;const[s,l]=p.g.length<=q.g.length?[p.g,q.g]:[q.g,p.g];
+ let ok=s.every((w,i)=>l[i]&&ig(w,l[i]));if(!ok&&x&&x===y)ok=s.some(w=>w.length>2&&l.includes(w))&&!s.every((w,i)=>l[i]&&!ig(w,l[i])&&!l.includes(w));if(!ok&&x&&x===y)ok=s.every(w=>l.some(q=>ig(w,q)));if(!ok)return 0;
+ const lleno=s[0].length>1&&l[0].length>1||s.some(w=>w.length>2&&l.includes(w));return x&&y&&x===y?2:lleno?1:0};
+const nombres=r=>{const f=AU&&(AU[String(r[4]).toLowerCase()]||AU[r[4]]);return f&&f.length?f:/^Sin autor/.test(r[1])?[]:/ et al\.$/.test(r[1])?[r[1].replace(/ et al\.$/,'')]:r[1].split(' y ')};
+function personas(){const u=new Map(),rw=R.map(r=>{const ob=[];const mete=(s,d)=>{const p=partes(s);if(!p)return;const k=p.a.join(' ')+'|'+p.g.join(' ');let e=u.get(k);if(!e)u.set(k,e={...p,n:0});e.n++;ob.push([e,d])};nombres(r).forEach(s=>mete(s,0));String(r[10]||'').split(';').forEach(s=>s.trim()&&mete(s.trim(),1));return ob});
+ const gr=new Map();for(const e of u.values()){const k=e.a[0];gr.has(k)?gr.get(k).push(e):gr.set(k,[e])}
+ const L=[];for(const v of gr.values()){v.sort((x,y)=>(y.a.length>1)-(x.a.length>1)||(y.g[0].length>1)-(x.g[0].length>1)||y.n-x.n||y.g.join('').length-x.g.join('').length);const cl=[];
+  for(const e of v){const c=cl.map(o=>[o,casan(e,o.v[0])]).filter(x=>x[1]>0),m=c.filter(x=>x[1]===2),t=m.length?m:c;if(t.length===1){t[0][0].v.push(e);e.p=t[0][0]}else{const o={v:[e],id:L.length};L.push(o);cl.push(o);e.p=o}}}
+ for(const o of L){const e=[...o.v].sort((x,y)=>(y.g[0].length>1)*(y.n+.5*(y.g.length>1))-(x.g[0].length>1)*(x.n+.5*(x.g.length>1)))[0],lin=o.v.find(q=>q.a.length>1&&/[^\x00-\x7f]/.test(q.A))||e;const cap=s=>s===s.toUpperCase()&&s.length>3?s.toLowerCase().replace(/(^|[\s-])\S/g,x=>x.toUpperCase()):s;o.ap=cap(lin.A);o.no=cap(e.H);o.t=o.no+' '+o.ap;o.c=o.ap.replace(/-/g,' ')+', '+o.no[0]+'.';o.r=[];o.dir=0;delete o.v}
+ rw.forEach((ob,i)=>{const s=new Map();for(const[e,d]of ob)s.set(e.p,s.has(e.p)?s.get(e.p)&&d:d);R[i].p=[...s].map(([o,d])=>{o.r.push(R[i]);if(d)o.dir++;return[o,d]})});PER=L}
+// acomodo por fuerzas, siempre igual para los mismos datos
+function acomoda(N,E,W,H,geo){const n=N.length,k=Math.sqrt(W*H/Math.max(n,8))*(geo?.62:.7);N.forEach((a,i)=>{const t=i*2.39996,q=Math.sqrt((i+.5)/n)*Math.min(W,H)*.42;a.x=geo?a.gx:W/2+q*Math.cos(t);a.y=geo?a.gy:H/2+q*Math.sin(t)});
+ for(let it=0;it<360;it++){const T=(1-it/360)*Math.min(W,H)*.06+.4;N.forEach(a=>{a.dx=geo?(a.gx-a.x)*.35:(W/2-a.x)*.12*H/W;a.dy=geo?(a.gy-a.y)*.35:(H/2-a.y)*.12*W/H});
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const a=N[i],b=N[j];let x=a.x-b.x||.1,y=a.y-b.y||.1,d=Math.hypot(x,y),m=a.R+b.R+(geo?12:9),f=(d<k*2.6?(geo?.25:.5)*k*k/d/d*(1-d/k/2.6):0)+(d<m?(m-d)*.9/d:0);x*=f;y*=f;a.dx+=x;a.dy+=y;b.dx-=x;b.dy-=y}
+  if(!geo)for(const e of E){const a=e.a,b=e.b,x=a.x-b.x,y=a.y-b.y,d=Math.hypot(x,y)||1,f=d/k*.32*Math.min(2,1+e.w*.15);a.dx-=x*f/2;a.dy-=y*f/2;b.dx+=x*f/2;b.dy+=y*f/2}
+  for(const a of N){const d=Math.hypot(a.dx,a.dy)||1,q=Math.min(d,T)/d;a.x=Math.max(a.R+6,Math.min(W-a.R-6,a.x+a.dx*q));a.y=Math.max(a.R+6,Math.min(H-a.R-18,a.y+a.dy*q))}}}
+const pl=(n,a,b)=>`${n.toLocaleString('es-MX')} ${n===1?a:b}`;
+function redAutor(W){const S=sets[tier].map(x=>x[0]),m=new Map();for(const r of S)for(const[o,d]of r.p){let q=m.get(o);if(!q)m.set(o,q={o,s:new Set,v:new Map,d:0});q.s.add(r);if(d)q.d++}
+ for(const r of S){const v=r.p.slice(0,14);for(let i=0;i<v.length;i++)for(let j=i+1;j<v.length;j++){const a=m.get(v[i][0]),b=m.get(v[j][0]),t=v[i][1]||v[j][1]?1:0;for(const[x,y]of[[a,b],[b,a]]){const e=x.v.get(y)||{w:0,t:0};e.w++;e.t+=t;x.v.set(y,e)}}}
+ const all=[...m.values()].sort((a,b)=>b.s.size-a.s.size||b.v.size-a.v.size||a.o.id-b.o.id),mx=W<560?32:46,N=new Set(all.slice(0,Math.ceil(mx*.42)));
+ for(const c of all.slice(0,N.size).flatMap(a=>[...a.v].map(([b,e])=>[b,e.w+b.s.size*.5,b.o.id])).sort((x,y)=>y[1]-x[1]||x[2]-y[2])){if(N.size>=mx)break;N.add(c[0])}
+ const top=Math.max(...[...N].map(a=>a.s.size),4),L=[...N].map(a=>({q:a,t:a.o.t,c:a.o.c,n:a.s.size,s:a.s,R:4.5+13*Math.sqrt((a.s.size-1)/top),k:a.d?1:0})),ix=new Map(L.map(a=>[a.q,a])),E=[];
+ for(const a of L)for(const[b,e]of a.q.v){const y=ix.get(b);if(y&&a.q.o.id<b.o.id)E.push({a,b:y,w:e.w,t:e.t*2>=e.w})}
+ return{L,E,tot:all.length,info:a=>`${pl(a.n,'trabajo','trabajos')} en esta selección${a.q.d?`, ${a.q.d===1?'1 como director o asesor':a.q.d+' como director o asesor'}`:''}. ${pl(a.q.v.size,'colaborador','colaboradores')}.`}}
+function redLugar(W,H){const S=sets[tier].map(x=>x[0]),gente=new Map();for(const r of S)for(const[o]of r.p)gente.has(o)?gente.get(o).push(r):gente.set(o,[r]);
+ const am=$('amb').value,en=new Set;P.forEach((p,i)=>{if(tier===0?inside(p[1],p[2],poly):0)en.add(i)});if(tier)S.forEach(r=>r[5].forEach(i=>en.add(i)));
+ const g=P.map(()=>new Map);for(const o of gente.keys())for(const r of o.r)if(am===''||r[11]===+am)for(const i of r[5])g[i].set(o,1);
+ let v=P.map((p,i)=>({i,n:g[i].size,z:en.has(i)})).filter(a=>a.n);const z=v.filter(a=>a.z).sort((a,b)=>b.n-a.n).slice(0,10);v=[...z,...v.filter(a=>!a.z).sort((a,b)=>b.n-a.n).slice(0,W<560?16:24)];
+ const la=v.map(a=>P[a.i][1]),lo=v.map(a=>P[a.i][2]),[y0,y1,x0,x1]=[Math.min(...la),Math.max(...la),Math.min(...lo),Math.max(...lo)],mg=46,top=Math.max(4,...v.filter(a=>!a.z).map(a=>a.n));
+ const L=v.map(a=>{const p=P[a.i];return{q:a,t:p[0],c:p[0].replace(/ \(.*/,''),n:a.n,k:a.z?1:0,R:a.z?15:5+10*Math.sqrt(a.n/top),gx:mg+(x1>x0?(p[2]-x0)/(x1-x0):.5)*(W-2*mg),gy:mg+(y1>y0?(y1-p[1])/(y1-y0):.5)*(H-2*mg),g:g[a.i],s:new Set([...g[a.i].keys()].flatMap(o=>gente.get(o)))}}),E=[];
+ for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){let w=0;const[a,b]=L[i].g.size<L[j].g.size?[L[i],L[j]]:[L[j],L[i]];for(const o of a.g.keys())if(b.g.has(o))w++;if(w&&(L[i].k||L[j].k||w>2))E.push({a:L[i],b:L[j],w,t:L[i].k||L[j].k})}
+ return{L,E,geo:1,tot:v.length,info:a=>{const q=[...a.g.keys()].sort((x,y)=>gente.get(y).length-gente.get(x).length||x.id-y.id).slice(0,6).map(o=>o.t);return a.k?`Está en tu selección, con ${pl(a.n,'persona','personas')}.`:`${pl(a.n,'persona trabajó','personas trabajaron')} aquí y también en tu zona: ${q.join(', ')}${a.n>6?` y ${a.n-6} más`:''}.`}}}
+let RD=null,pres=null,dibujada='';
+function red(){const c=$('red');if(!poly.length||!c.offsetParent){$('rg').innerHTML='';pres=null;ficha(null);return}if(!PER){$('rn').textContent='Preparando la red…';return}
+ const W=Math.max(280,Math.round($('rg').clientWidth)),H=Math.round(Math.min(620,Math.max(400,W*.92)));RD=vista==='autor'?redAutor(W):redLugar(W,H);const{L,E}=RD;pres=null;dibujada=vista;
+ document.querySelectorAll('#vs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===modoV()));
+ if(L.length<2){$('rg').innerHTML='';$('ri').hidden=true;$('rn').textContent='No hay suficientes personas para dibujar una red con estos filtros.';return}
+ acomoda(L,E,W,H,RD.geo);
+ $('rn').textContent=vista==='autor'?`Cada círculo es una persona; entre más grande, más trabajos. ${L.length<RD.tot?`Se ven ${L.length} de ${RD.tot.toLocaleString('es-MX')}: quienes tienen más trabajos y sus colaboradores.`:''}`:'Lugares unidos por las personas que trabajan en ambos. El norte queda arriba; las distancias son aproximadas.';
+ $('rl').innerHTML=vista==='autor'?'<span class="d1">Dirigió o asesoró tesis</span><span class="d0">Autor</span><span class="l1">Dirección</span><span class="l0">Coautoría</span>':'<span class="d1">Tu zona</span><span class="d0">Otro lugar</span>';
+ // rótulos: primero los más importantes, sin encimarse
+ const ca=[],fs=12.5,rot=new Set;[...L].sort((a,b)=>b.k*(RD.geo||0)-a.k*(RD.geo||0)||b.n-a.n).forEach(a=>{if(rot.size>=(W<560?12:20)||!RD.geo&&a.n<2&&rot.size>5)return;const w=a.c.length*fs*.54,x=Math.max(w/2+2,Math.min(W-w/2-2,a.x)),y=a.y+a.R+fs;a.lx=x;const b=[x-w/2,y-fs,x+w/2,y+3];if(ca.some(q=>q[0]<b[2]&&q[2]>b[0]&&q[1]<b[3]&&q[3]>b[1])||L.some(o=>o!==a&&o.x+o.R*.7>b[0]&&o.x-o.R*.7<b[2]&&o.y+o.R*.7>b[1]&&o.y-o.R*.7<b[3]))return;ca.push(b);rot.add(a)});
+ const mw=Math.max(...E.map(e=>e.w),1),f=x=>x.toFixed(1);
+ $('rg').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="Red de ${vista==='autor'?'autores':'lugares'}">${E.map((e,i)=>`<line data-e="${i}" class="${e.t?'t':''}" x1="${f(e.a.x)}" y1="${f(e.a.y)}" x2="${f(e.b.x)}" y2="${f(e.b.y)}" stroke-width="${f(1+3*Math.sqrt((e.w-1)/mw))}"/>`).join('')}${L.map((a,i)=>`<g data-n="${i}" class="${a.k?'k':''}" tabindex="0" role="button" aria-label="${esc(a.t)}: ${a.n}"><circle class="h" cx="${f(a.x)}" cy="${f(a.y)}" r="${f(Math.max(16,a.R+4))}"/><circle cx="${f(a.x)}" cy="${f(a.y)}" r="${f(a.R)}"/><text class="${rot.has(a)?'':'o'}" x="${f(a.lx??Math.max(a.c.length*3.4,Math.min(W-a.c.length*3.4,a.x)))}" y="${f(a.y+a.R+fs)}">${esc(a.c)}</text></g>`).join('')}</svg>`;
+ marca(null);ficha(null)}
+function marca(a){const s=$('rg').firstElementChild;if(!s)return;const v=new Set(a?[a]:[]);if(a)RD.E.forEach(e=>{if(e.a===a)v.add(e.b);if(e.b===a)v.add(e.a)});s.classList.toggle('hay',!!a);
+ s.querySelectorAll('g').forEach(g=>{const q=RD.L[g.dataset.n];g.classList.toggle('v',v.has(q));g.classList.toggle('y',q===a)});s.querySelectorAll('line').forEach(l=>{const e=RD.E[l.dataset.e];l.classList.toggle('v',!!a&&(e.a===a||e.b===a))})}
+function ficha(a){$('ri').hidden=!a;if(!a){$('ri').innerHTML='';return}$('ri').innerHTML=`<b>${esc(a.t)}</b><p>${esc(RD.info(a))}</p><button id="rv">Ver ${a.s.size===1?'su trabajo':'los '+a.s.size.toLocaleString('es-MX')+' trabajos'}</button><button id="rq">Quitar selección</button>`;$('rq').onclick=()=>elige(null);$('rv').onclick=()=>{cambia('lista');$('lis').scrollIntoView({block:'start'})}}
+function elige(a){pres=a;foco=a?{t:vista==='autor'?'Trabajos de '+a.t:a.k?'Trabajos en '+a.t:'Trabajos en tu zona de quienes también estudian '+a.t,s:a.s}:null;marca(a);ficha(a);shown=40;lista()}
+const ancho=()=>matchMedia('(min-width:900px)').matches,modoV=()=>ancho()&&panel==='lista'?vista:panel;let panel='lista';
+function cambia(v){if(v===panel&&v!=='lista'&&$('rg').firstElementChild)return;panel=v;if(v!=='lista'&&v!==vista){vista=v;if(foco){foco=null;lista()}}$('res').dataset.v=v;document.querySelectorAll('#vs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===modoV()));if(v!=='lista'&&(dibujada!==v||!$('rg').firstElementChild))red()}
 async function exp(n,t){if(!sel.length){$('st').textContent='No hay registros que exportar.';return}try{if(D){await D.save({filename:n,data:t});$('st').textContent=`${sel.length} registros exportados.`}else{const e=document.createElement('a');e.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));e.download=n;document.body.append(e);e.click();e.remove();setTimeout(()=>URL.revokeObjectURL(e.href),5e3);$('st').textContent=`${sel.length} registros exportados.`}}catch{$('st').textContent='No se completó la exportación.'}}
 {const g=$('guia'),v=$('gv');$('bGuia').onclick=()=>{g.showModal();v.play().catch(()=>{})};$('gx').onclick=()=>g.close();g.addEventListener('close',()=>v.pause());g.addEventListener('click',e=>{if(e.target===g)g.close()})}
 $('bBib').onclick=()=>exp('antecedentes.bib',bib());$('bCsv').onclick=()=>exp('antecedentes.csv',csv());
