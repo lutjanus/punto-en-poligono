@@ -52,7 +52,8 @@ REPOS = {
     'INECOL': ('https://inecol.repositorioinstitucional.mx/oai/request', None),
     'UJAT':   ('https://ri.ujat.mx/server/oai/request', None),
     'IMTA':   ('https://repositorio.imta.mx/server/oai/request http://repositorio.imta.mx/oai/request', None),
-    'UMAR':   ('https://bibliovirtual.umar.mx/server/oai/request', None),
+    # UMAR: en espera del permiso escrito de la biblioteca (sus terminos lo piden) y de que llenen su OAI, hoy vacio
+    # 'UMAR':   ('https://bibliovirtual.umar.mx/server/oai/request', None),
 }
 
 # nombre|latitud|longitud|variantes (centros aproximados)
