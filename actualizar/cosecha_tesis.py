@@ -165,7 +165,12 @@ SOC = re.compile(r'''hospital|pacient|clinic|medic|enfermer|diabet|cirug|quirurg
 NAT = re.compile(r'''marin|costa|coster[oa]|oleaje|otolit|selva|plantul|semilla|nodulos polimet|zona economica exclusiva|batimetr|bathymetr|altimetr|coastal|oceano|ocean|\bmar\b|\bsea\b|playa|beach|bahia|\bbay\b|laguna|lagoon|golfo|gulf|arrecif|reef|estero|estuar|isla\b|island|ecolog|ecosist|biodivers|especie|species|fauna|flora|vegeta|habitat|taxon|poblacional|population (?:struct|dynam|gen)|genetic|filogen|phylog|diversidad|diversity|abundan|distribucion|distribution|ambient|environment|contamin|pollut|clima|climat|huracan|hurricane|sismic|seismic|geolog|geofis|geophys|geoquim|geochem|tecton|falla|fault|cuenca|basin|sediment|acuifer|aquifer|hidrol|hydrol|agua|water|suelo|soil|erosion|conserv|reserva de la bio|biosphere|area natural|sustentab|sostenib|sustainab|vulnerab|bosque|forest|cultivo de|acuicult|reptil|anfib|insect|mamifer|mammal|murcielag|\bbats?\b|parasit|bacteri|microb|crecimiento de|reproduc|new record|nuevo registro|paleo|isotop|volcan|inundac|flood|mesozo|cretac|jurass|miocen|pliocen|pleistocen|paleomag|remagnet|\balga|alginat|botan|rocky|rocoso''')
 
 
+MED = re.compile(r'preeclamp|eclampsia|obstetr|gestante|embaraz|\bfetal|psicomotor|endouterin|maternas?\b.*(complic|mortal)|(complicaciones|mortalidad) materna|cirugia|derechohabiente')
+
+
 def natural(nt, clave):
+    if MED.search(nt) and not re.search(r'tortuga|lobo marino|delfin|ballena|manati|tiburon|\braya|\bpe(z|ces)\b|murciel', nt):
+        return False   # tesis de medicina: el hospital es el que lleva el nombre del lugar
     t = PROPIOS.sub(' ', nt)
     fuerte = any(x[1].search(t) for x in TEMAS[:5])
     n, s = len(set(NAT.findall(t))), len(set(SOC.findall(t)))
