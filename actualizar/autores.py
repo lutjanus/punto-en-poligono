@@ -57,7 +57,7 @@ def repositorios(d):
     for r in json.loads((SITIO / 'articulos.json').read_text(encoding='utf-8')):
         if r[3].startswith('Repositorio ') and 'et al.' in r[1] and r[4] and r[4] not in d:
             k = r[3][12:]
-            por['IPN2' if k == 'IPN' and 'repositoriodigital' in r[4] else k].append(r[4])
+            por['IPN2' if k == 'IPN' and 'repositoriodigital' in r[4] else k].append((r[4], r[0]))
     for k, us in por.items():
         n = mal = 0
         try:
@@ -68,7 +68,8 @@ def repositorios(d):
             print('%s: no respondio (%s)' % (k, e), flush=True)
             continue
         m = re.search(r'[\d.]+/\d+$', uno)
-        for u in us:
+        T = lambda t: re.sub(r'\W', '', c.N(c.limpio(t)))[:60]
+        for u, titulo in us:
             h = re.search(r'([\d.]+/\d+)$', u) if m else re.search(r'(\d+)$', u)
             if not h:
                 mal += 1
@@ -76,7 +77,7 @@ def repositorios(d):
             try:
                 q = c.pedir(base, intentos=2, verb='GetRecord', metadataPrefix='oai_dc', identifier=uno[:m.start() if m else re.search(r'\d*$', uno).start()] + h.group(1))
                 v = c.leer(next(q.iter(c.O + 'record')))
-                if v and v['a'] and v['u'] == u:   # misma ficha
+                if v and v['a'] and any(T(t) == T(titulo) for t in v['t']):   # misma ficha
                     d[u] = [c.limpio(a) for a in v['a']][:60]
                     n += 1
                 else:
