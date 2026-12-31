@@ -52,6 +52,7 @@ REPOS = {
     'INECOL': ('https://inecol.repositorioinstitucional.mx/oai/request', None),
     'UJAT':   ('https://ri.ujat.mx/server/oai/request', None),
     'IMTA':   ('https://repositorio.imta.mx/server/oai/request http://repositorio.imta.mx/oai/request', None),
+    'UMAR':   ('https://bibliovirtual.umar.mx/server/oai/request', None),
 }
 
 # nombre|latitud|longitud|variantes (centros aproximados)
@@ -183,7 +184,8 @@ def natural(nt, clave):
 
 # sedes: si solo aparecen en el resumen suelen ser el lugar de edición, no el de estudio
 SEDES = {'UABC': ('Ensenada', 'Tijuana'), 'UQROO': ('Cancún', 'Cozumel', 'Bahía de Chetumal'), 'UAT': ('Tampico',),
-         'UV': ('Coatzacoalcos', 'Tuxpan'), 'COLEF': ('Tijuana',), 'TECNM': ('Tijuana', 'Ensenada', 'Cancún', 'Acapulco'), 'CICESE': ('Ensenada',), 'ECOSUR': ('Bahía de Chetumal',), 'CIAD': ('Guaymas', 'Mazatlán')}
+         'UV': ('Coatzacoalcos', 'Tuxpan'), 'COLEF': ('Tijuana',), 'TECNM': ('Tijuana', 'Ensenada', 'Cancún', 'Acapulco'), 'CICESE': ('Ensenada',), 'ECOSUR': ('Bahía de Chetumal',), 'CIAD': ('Guaymas', 'Mazatlán'),
+         'UMAR': ('Puerto Ángel', 'Huatulco', 'Puerto Escondido')}
 
 
 def personas(v):
@@ -421,6 +423,11 @@ def ubicar():
             vistos.add(r['id'])
             if c == 'UJAT' and r['y'] == 2018 and not r['a']:
                 r['y'] = None   # captura masiva de 2018: es la fecha de carga, no la de publicación
+            # la UMAR anota al director entre los autores: "Apellido, Nombre (Director de tesis)"
+            dirs = [x for x in r['a'] if re.search(r'\(\s*(co-?\s?)?(director|asesor|tutor)', x, re.I)]
+            if dirs:
+                r['a'] = [x for x in r['a'] if x not in dirs]
+                r['c'] = [re.sub(r'\s*\([^)]*\)?', '', x) for x in dirs] + r.get('c', [])
             t, k = [limpio(x) for x in r['t']], clase(r['k'])
             tesis += k == 'Tesis' or (c == 'UABC' and not r['k'])
             if len(vistos) % 500 == 0:
